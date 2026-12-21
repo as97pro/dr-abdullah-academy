@@ -8,6 +8,8 @@
 
 **الرابط المباشر:** https://as97pro.github.io/dr-abdullah-academy/
 
+![أكاديمية د. عبدالله](screenshot.jpg)
+
 ## البرامج (6)
 | الكود | البرنامج |
 | --- | --- |
@@ -50,7 +52,15 @@ HTML5 · CSS3 (متغيرات Design Tokens) · JavaScript (Vanilla) · Tailwind
 index.html            # الصفحة الرئيسية (SPA — توجيه بالهاش)
 academy-ui.css        # التصميم الأساسي (Design System)
 daa-*.js              # وحدات التطبيق (البيانات، الطلاب، المدرّس، المدفوعات التجريبية، الشهادات، …)
+screenshot.jpg        # لقطة من الموقع
+tests/smoke.test.mjs  # اختبارات دخان (node --test)
 .nojekyll             # لتعطيل Jekyll على GitHub Pages
+```
+
+## الاختبارات
+
+```bash
+node --test tests/smoke.test.mjs
 ```
 
 ## الترخيص
