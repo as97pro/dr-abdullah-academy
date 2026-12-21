@@ -1,0 +1,3015 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="أكاديمية د. عبدالله — برامج هندسة كهربائية بإشراف أستاذ جامعي: تحليل الدوائر AC/DC، الآلات الكهربائية، أنظمة القوى، التحكم الآلي والطاقة الشمسية. محاضرات منظمة، اختبارات مصححة، وشهادة إتمام موثقة.">
+  <meta name="theme-color" content="#0f1d2e">
+  <title>أكاديمية د. عبدالله | برامج الهندسة الكهربائية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: { 900: '#0f1d2e', 800: '#17293e', 700: '#20364e' },
+            gold: { 400: '#c2a166', 500: '#8c6127', 600: '#744e1d' },
+            electric: { 400: '#7c95ab', 500: '#48657f', 600: '#3a546b' }
+          },
+          boxShadow: { glow: 'none', card: '0 1px 2px rgba(20,32,47,.05)' }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="academy-ui.css">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+    .view { display: none; }
+    .view.active { display: block; animation: viewIn .28s ease both; }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .view.active { animation: none; } }
+    .skip-link {
+      position: fixed; top: 8px; right: 8px; z-index: 200; transform: translateY(-160%);
+      background: #fff; color: #14202f; border: 1px solid #8c6127; padding: 8px 14px;
+      font-size: 12px; text-decoration: none; transition: transform .18s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .checkmark-circle { stroke-dasharray: 166; stroke-dashoffset: 166; animation: drawCheck .7s ease forwards; }
+    .checkmark-check { stroke-dasharray: 48; stroke-dashoffset: 48; animation: drawCheck .4s .7s ease forwards; }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+    .grid-pattern, .glass, .hero-bg { background: transparent !important; }
+  </style>
+</head>
+
+<body class="font-cairo">
+  <div id="route-bar"></div>
+  <a class="skip-link" href="#view-home">تخطَّ إلى المحتوى</a>
+
+  <!-- Utility bar -->
+  <div class="ac-utility">
+    <div class="ac-shell ac-utility-inner">
+      <div class="ac-utility-group">
+        <span class="dot"></span>
+        <span>شهادات إتمام موثقة برمز تحقق</span>
+        <span class="sep hide-sm"></span>
+        <span class="hide-sm">وصول مدى الحياة إلى المحتوى</span>
+      </div>
+      <div class="ac-utility-group">
+        <span class="hide-sm">الدعم الأكاديمي:</span>
+        <a href="mailto:support@drabdullah.academy" dir="ltr">support@drabdullah.academy</a>
+        <span class="sep"></span>
+        <span dir="ltr">+20 100 234 5678</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="ac-shell site-header-inner">
+      <button class="brand" onclick="go('home')" aria-label="أكاديمية د. عبدالله — الرئيسية">
+        <span class="brand-mark" aria-hidden="true">ع</span>
+        <span>
+          <span class="brand-name">أكاديمية د. عبدالله</span>
+          <span class="brand-sub">Academy of Electrical Engineering</span>
+        </span>
+      </button>
+
+      <nav class="site-nav" aria-label="التنقل الرئيسي">
+        <button data-nav="home" onclick="go('home')" class="nav-link active">الرئيسية</button>
+        <button data-nav="courses" onclick="go('courses')" class="nav-link">البرامج</button>
+        <button data-nav="exams" onclick="go('exams')" class="nav-link">الاختبارات</button>
+        <button data-nav="about" onclick="go('about')" class="nav-link">عن الدكتور</button>
+        <button data-nav="contact" onclick="go('contact')" class="nav-link">تواصل معنا</button>
+        <button id="admin-link" data-nav="admin" onclick="go('admin')" class="nav-link hidden">الإدارة</button>
+      </nav>
+
+      <div class="header-actions">
+        <select id="currency-top" onchange="setCurrency(this.value)" class="currency-select" aria-label="العملة">
+          <option value="EGP">EGP ج.م</option>
+          <option value="USD">USD $</option>
+          <option value="SAR">SAR ر.س</option>
+        </select>
+        <div id="auth-area" class="flex items-center gap-2">
+          <button onclick="openAuth()" class="login-btn">دخول / حساب جديد</button>
+        </div>
+        <button class="menu-toggle" id="menu-toggle" aria-label="فتح القائمة" aria-expanded="false" onclick="toggleMobileMenu()">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu">
+      <button onclick="go('home')">الرئيسية</button>
+      <button onclick="go('courses')">البرامج</button>
+      <button onclick="go('exams')">الاختبارات والدرجات</button>
+      <button onclick="go('mycourses')">مساحتي التعليمية</button>
+      <button onclick="go('wishlist')">قائمة المفضلة</button>
+      <button onclick="go('my-certs')">شهاداتي</button>
+      <button id="m-admin-link" onclick="go('admin')" class="hidden" style="color:#8c6127">لوحة الدكتور</button>
+      <button onclick="go('about')">عن الدكتور</button>
+      <button onclick="go('contact')">تواصل معنا</button>
+      <button id="mobile-auth-btn" onclick="openAuth()" class="btn btn-primary">دخول / حساب جديد</button>
+    </div>
+  </header>
+
+  <main id="view-home" class="view active">
+    <section class="ac-hero">
+      <div class="ac-shell ac-hero-grid">
+        <div>
+          <p class="ac-eyebrow">Academy of Electrical Engineering · Cairo</p>
+          <h1>هندسة الكهرباء،<br><span class="accent">كما تُدرَّس في الجامعة.</span></h1>
+          <p class="ac-hero-sub">
+            منهج جامعي متكامل في تحليل الدوائر والآلات وأنظمة القوى، يشرحه د. عبدالله محمود — أستاذ الهندسة الكهربائية بجامعة القاهرة. محاضرات منظمة، مسائل محلولة، واختبارات تُصحَّح فورًا.
+          </p>
+          <div class="hero-cta">
+            <button onclick="go('courses')" class="btn btn-primary btn-lg">استعرض البرامج <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+            <button onclick="go('about')" class="btn btn-outline btn-lg">سيرة الدكتور</button>
+          </div>
+          <div class="hero-stats" role="list">
+            <div class="hero-stat" role="listitem"><b>48,000+</b><span>طالب وطالبة حول العالم</span></div>
+            <div class="hero-stat" role="listitem"><b>27</b><span>برنامجًا هندسيًا متخصصًا</span></div>
+            <div class="hero-stat" role="listitem"><b>96%</b><span>نسبة رضا الخريجين</span></div>
+          </div>
+        </div>
+
+        <figure class="hero-plate" aria-label="لوحة علمية توضيحية لدائرة RLC متوالية">
+          <div class="plate-head"><span>Plate 01 — Circuit Theory</span><span>EE 201</span></div>
+          <div class="plate-body">
+            <svg viewBox="0 0 520 215" role="img" aria-label="مخطط دائرة RLC متوالية مع مصدر جهد متردد">
+              <g fill="none" stroke="#14202f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M58 158V56H120"/>
+                <path d="M200 56H248"/>
+                <path d="M316 56H356"/>
+                <path d="M388 56H462V158H292"/>
+                <path d="M208 158H58"/>
+              </g>
+              <!-- resistor -->
+              <path d="M120 56l10-13 12 26 12-26 12 26 12-26 12 26 10-13" fill="none" stroke="#8c6127" stroke-width="1.7" stroke-linejoin="round"/>
+              <!-- inductor coils -->
+              <path d="M248 56a8.5 8.5 0 0 1 17 0a8.5 8.5 0 0 1 17 0a8.5 8.5 0 0 1 17 0a8.5 8.5 0 0 1 17 0" fill="none" stroke="#8c6127" stroke-width="1.7"/>
+              <!-- capacitor -->
+              <path d="M356 38v36M388 38v36" stroke="#8c6127" stroke-width="1.7"/>
+              <!-- source -->
+              <circle cx="250" cy="158" r="28" fill="#f7f4ee" stroke="#14202f" stroke-width="1.4"/>
+              <path d="M234 158c5-12 10-12 15 0s10 12 15 0" fill="none" stroke="#8c6127" stroke-width="1.5"/>
+              <!-- nodes -->
+              <g fill="#14202f"><circle cx="58" cy="56" r="2.4"/><circle cx="462" cy="56" r="2.4"/><circle cx="58" cy="158" r="2.4"/><circle cx="462" cy="158" r="2.4"/></g>
+              <!-- current arrow -->
+              <g stroke="#8c6127" stroke-width="1.2" fill="none"><path d="M282 146h44"/><path d="M320 141l6 5-6 5"/></g>
+              <!-- labels -->
+              <g fill="#5f6a78" font-family="IBM Plex Sans Arabic, sans-serif" font-size="9" font-weight="500">
+                <text x="140" y="30">R</text><text x="279" y="30">L</text><text x="363" y="26">C</text>
+                <text x="222" y="204">V(t) = 220 V · 50 Hz</text>
+              </g>
+              <g stroke="#c9c0b0" stroke-width="1" fill="none" stroke-dasharray="2 4">
+                <path d="M48 100h58"/><path d="M414 100h58"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="plate-caption"><strong>دائرة RLC متوالية.</strong> من مفهوم الممانعة والرنين إلى حساب معامل القدرة — نفس الترتيب الذي يبدأ به المنهج.</figcaption>
+          <div class="plate-specs">
+            <div class="plate-spec"><span>R</span><b>47 Ω</b></div>
+            <div class="plate-spec"><span>L</span><b>120 mH</b></div>
+            <div class="plate-spec"><span>C</span><b>68 µF</b></div>
+            <div class="plate-spec"><span>f₀</span><b>55.7 Hz</b></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <div class="credential-strip">
+      <div class="credential-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> شهادة إتمام موثقة برمز تحقق</div>
+      <div class="credential-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> وصول دائم مع تحديثات المنهج</div>
+      <div class="credential-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> ضمان استرداد كامل خلال 14 يومًا</div>
+      <div class="credential-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> إشراف أكاديمي مباشر من الدكتور</div>
+    </div>
+
+    <section class="ac-section">
+      <div class="ac-shell">
+        <div class="ac-section-head">
+          <div>
+            <p class="ac-eyebrow">Why the Academy</p>
+            <h2>تعليم هندسي مبني على الفهم، لا الحفظ.</h2>
+          </div>
+          <p>البرامج مصممة كما تُدرَّس المادة في قاعة الجامعة: تأسيس فيزيائي واضح، اشتقاق للمعادلات، ثم مسائل من سوق العمل. كل قسم ينتهي باختبار ومراجعة، وكل سؤال له تفسير.</p>
+        </div>
+        <div id="features-grid" class="features-grid" data-ib-upgraded="1"></div>
+      </div>
+    </section>
+
+    <section class="ac-section">
+      <div class="ac-shell">
+        <div class="ac-section-head">
+          <div>
+            <p class="ac-eyebrow">Programs — 2026</p>
+            <h2>المسارات الأساسية في الهندسة الكهربائية.</h2>
+          </div>
+          <p>ثلاثة مسارات تغطي ما يحتاجه المهندس في بداية مساره: الدوائر، الآلات، وأنظمة القوى. لكل مسار منهج منشور، متطلبات سابقة واضحة، ومخرجات تعلم محددة.</p>
+        </div>
+
+        <div class="program-list">
+          <button class="program-row" onclick="openCourse('circuits')">
+            <span class="program-code">EE 201</span>
+            <span class="program-main"><h3>تحليل الدوائر الكهربائية — AC/DC</h3><p>32 محاضرة · 24 ساعة · مشروع محاكاة</p></span>
+            <span class="program-meta">تأسيسي إلى متقدم<br>قانون أوم — الرنين</span>
+            <span class="program-price"><span class="price-val" data-egp="2400" data-usd="49" data-sar="185">2,400 ج.م</span><small class="price-old" data-egp="4000">4,000 ج.م</small></span>
+            <span class="program-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-left"></i></span>
+          </button>
+          <button class="program-row" onclick="openCourse('machines')">
+            <span class="program-code">EE 305</span>
+            <span class="program-main"><h3>الآلات الكهربائية — المحولات والمحركات</h3><p>26 محاضرة · 19 ساعة · حسابات اللف والكفاءة</p></span>
+            <span class="program-meta">متوسط إلى احترافي<br>IEC 60034 / 60076</span>
+            <span class="program-price"><span class="price-val" data-egp="2100" data-usd="43" data-sar="162">2,100 ج.م</span><small class="price-old" data-egp="3500">3,500 ج.م</small></span>
+            <span class="program-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-left"></i></span>
+          </button>
+          <button class="program-row" onclick="openCourse('power')">
+            <span class="program-code">EE 410</span>
+            <span class="program-main"><h3>أنظمة القوى الكهربائية والحماية</h3><p>30 محاضرة · 22 ساعة · تنسيق مرحلات</p></span>
+            <span class="program-meta">احترافي — سوق العمل<br>IEC 60909 / 60364</span>
+            <span class="program-price"><span class="price-val" data-egp="2800" data-usd="57" data-sar="216">2,800 ج.م</span><small class="price-old" data-egp="4500">4,500 ج.م</small></span>
+            <span class="program-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-left"></i></span>
+          </button>
+        </div>
+        <div class="program-foot">
+          <span class="program-note">جميع البرامج باللغة العربية مع المصطلحات الهندسية المعتمدة بالإنجليزية.</span>
+          <button onclick="go('courses')" class="btn btn-quiet btn-sm">الكتالوج الكامل — 6 برامج</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ac-section">
+      <div class="ac-shell">
+        <div class="instructor-panel">
+          <div class="instructor-portrait">
+            <div class="seal" aria-hidden="true"><span>ع</span></div>
+            <div>
+              <div class="portrait-name">د. عبدالله محمود</div>
+              <div class="portrait-role">أستاذ الهندسة الكهربائية — جامعة القاهرة<br>زميل IEEE · استشاري طاقة معتمد</div>
+            </div>
+            <div class="portrait-tags">
+              <span class="portrait-tag">دكتوراه أنظمة القوى</span>
+              <span class="portrait-tag">20+ سنة تدريس</span>
+              <span class="portrait-tag">إشراف على 60 رسالة</span>
+            </div>
+          </div>
+          <div class="instructor-body">
+            <p class="ac-eyebrow is-light">About the Instructor</p>
+            <h2>عقلية المهندس قبل معادلات المهندس.</h2>
+            <p>
+              تخرّج د. عبدالله بمرتبة الشرف في الهندسة الكهربائية، وحصل على الدكتوراه في أنظمة القوى والآلات الكهربائية. أشرف على أكثر من 60 رسالة ماجستير ودكتوراه، ونشر 45 بحثًا محكمًا، وعمل مستشارًا لمشروعات الطاقة المتجددة في مصر والسعودية والإمارات.
+            </p>
+            <p style="margin-top:12px">
+              يبدأ كل درس من ظاهرة فيزيائية، ثم يبني النموذج الرياضي، وينتهي بمسألة حقيقية من سوق العمل — دون اختصارات تُفقد الطالب أساسه.
+            </p>
+            <div class="instructor-figures">
+              <div class="instructor-figure"><b>45+</b><span>بحث علمي محكّم</span></div>
+              <div class="instructor-figure"><b>60+</b><span>رسالة أشرف عليها</span></div>
+              <div class="instructor-figure"><b>20+</b><span>سنة تدريس جامعي</span></div>
+            </div>
+            <div class="instructor-actions">
+              <button onclick="go('about')" class="btn btn-brass">السيرة الأكاديمية</button>
+              <button onclick="go('courses')" class="btn btn-outline">استعرض برامجه</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ac-section">
+      <div class="ac-shell">
+        <div class="ac-section-head">
+          <div>
+            <p class="ac-eyebrow">Graduates</p>
+            <h2>ماذا يقول الخريجون؟</h2>
+          </div>
+          <p>شهادات من طلاب أكملوا البرامج وطبّقوا ما تعلموه في عملهم أو دراستهم. نعرضها كما وردت، دون مبالغة.</p>
+        </div>
+        <div id="testimonials-grid" class="quotes"></div>
+        <div class="ac-cta">
+          <div>
+            <h2>ابدأ من البرنامج المناسب لمستواك.</h2>
+            <p>استشارة مجانية لاختيار المسار، وضمان استرداد كامل خلال 14 يومًا.</p>
+          </div>
+          <div class="ac-cta-actions">
+            <button onclick="openAuth()" class="btn btn-primary btn-lg">أنشئ حسابك</button>
+            <button onclick="go('contact')" class="btn btn-outline btn-lg">استشارة أكاديمية</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ===== VIEW: COURSES ===== -->
+  <main id="view-courses" class="view">
+    <div class="ac-page-head">
+      <div class="ac-shell">
+        <nav class="ac-breadcrumb" aria-label="مسار التنقل">
+          <button onclick="go('home')">الرئيسية</button><span>/</span><span style="color:#5f6a78">البرامج</span>
+        </nav>
+        <p class="ac-eyebrow">Catalog — 06 Programs</p>
+        <h1>البرامج الأكاديمية</h1>
+        <p class="lead">ستة برامج متتابعة من أساسيات الدوائر إلى أنظمة القوى والتحكم. لكل برنامج منهج منشور واختبارات ومشروع تطبيقي، ويمكنك البدء من المستوى الذي يناسبك.</p>
+
+        <div class="catalog-tools" id="course-search-bar">
+          <input id="course-search" oninput="renderCourses(state.courseFilter,true)" class="ac-field" placeholder="ابحث باسم البرنامج أو الموضوع — مثال: دوائر، PLC، طاقة شمسية" aria-label="البحث في البرامج">
+          <select id="course-sort" onchange="renderCourses(state.courseFilter,true)" class="ac-field" aria-label="ترتيب البرامج">
+            <option value="popular">الترتيب: الأكثر طلبًا</option>
+            <option value="rating">الأعلى تقييمًا</option>
+            <option value="price-asc">السعر: من الأقل</option>
+            <option value="price-desc">السعر: من الأعلى</option>
+          </select>
+          <button onclick="go('contact')" class="btn btn-outline">استشارة لاختيار المسار</button>
+        </div>
+        <div id="dash-strip"></div>
+        <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="تصفية البرامج">
+          <button onclick="filterCourses('all',this)" class="tab-btn active" role="tab" aria-selected="true">الكل</button>
+          <button onclick="filterCourses('circuits',this)" class="tab-btn" role="tab" aria-selected="false">الدوائر والتحكم</button>
+          <button onclick="filterCourses('machines',this)" class="tab-btn" role="tab" aria-selected="false">الآلات والمحاكاة</button>
+          <button onclick="filterCourses('power',this)" class="tab-btn" role="tab" aria-selected="false">القوى والطاقة</button>
+        </div>
+        <div class="catalog-meta">
+          <span><b>6</b> برامج</span>
+          <span class="sep" style="width:1px;height:11px;background:#c9c0b0"></span>
+          <span>وصول دائم · شهادة موثقة · ضمان 14 يومًا</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ac-shell">
+      <div class="course-grid" id="courses-grid"></div>
+    </div>
+  </main>
+  <!-- ===== VIEW: DETAIL ===== -->
+  <main id="view-detail" class="view">
+    <div class="detail-head">
+      <div class="ac-shell">
+        <nav class="ac-breadcrumb" aria-label="مسار التنقل">
+          <button onclick="go('home')">الرئيسية</button><span>/</span><button onclick="go('courses')">البرامج</button><span>/</span><span id="detail-crumb-code" style="color:#5f6a78">EE 201</span>
+        </nav>
+        <div class="detail-badges">
+          <span class="badge badge--brass" id="detail-code-badge">EE 201 · البرنامج الأساسي</span>
+          <span class="badge" id="detail-cat-badge">دوائر كهربائية</span>
+          <span class="badge badge--ok">تحديث 2026</span>
+        </div>
+        <h1 id="detail-title">الدورة الشاملة في تحليل الدوائر الكهربائية (AC/DC)</h1>
+        <p class="lead" id="detail-lead">من قانون أوم وقوانين كيرشوف حتى تحليل التردد والرنين — المسار الكامل لاحتراف الدوائر بمنهجية د. عبدالله، مع 32 محاضرة و9 اختبارات ومشروع محاكاة.</p>
+        <div class="detail-meta">
+          <span class="author"><span class="mini-seal" aria-hidden="true">ع</span> د. عبدالله محمود</span>
+          <span id="detail-lectures">32 محاضرة</span>
+          <span id="detail-hours">24 ساعة تدريبية</span>
+          <span>وصول مدى الحياة</span>
+          <span id="detail-rating">4.9 من 5 — 8,214 تقييم</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ac-shell detail-grid">
+      <div class="detail-main">
+        <div class="panel">
+          <div class="player" id="player-box">
+            <div class="player-overlay" id="player-lock" onclick="playerGate()" role="button" tabindex="0" aria-label="تشغيل المعاينة المجانية">
+              <div class="player-lock-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
+              <h3 id="player-lock-title">محتوى البرنامج متاح للطلاب المسجّلين</h3>
+              <p id="player-lock-text">سجّل الدخول لمشاهدة المعاينة المجانية — الدرس الأول كاملًا دون رسوم.</p>
+              <button id="player-lock-btn" class="btn btn-brass" onclick="playerGate()">تشغيل المعاينة المجانية</button>
+            </div>
+            <div class="player-overlay hidden" id="player-open">
+              <div class="player-lock-icon" style="border-color:rgba(229,215,189,.3)"><i class="fa-solid fa-play" aria-hidden="true"></i></div>
+              <h3>المعاينة المجانية — مقدمة الدورة</h3>
+              <p>خريطة الطريق والمتطلبات السابقة · 45 دقيقة</p>
+              <div style="width:min(420px,90%);margin-top:16px">
+                <div class="progress-track" style="background:rgba(255,255,255,.16)"><div id="player-progress" class="progress-fill" style="background:#c2a166;width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="player-foot"><span id="player-lesson-title">الدرس الحالي: مقدمة الدورة — خريطة الطريق</span><span class="ok">محتوى محمي</span></div>
+          <div id="player-nav" class="px-5 pb-4"></div>
+        </div>
+
+        <div id="resume-bar" style="display:none" class="catalog-notice"></div>
+
+        <div class="panel panel-pad">
+          <div class="panel-head">
+            <h2 id="syllabus-title">المنهج الدراسي</h2>
+            <span class="meta" id="syllabus-meta">5 أقسام · 32 محاضرة · 9 اختبارات · 12 ملف PDF</span>
+          </div>
+          <div class="progress-track"><div id="course-progress" class="progress-fill" style="width:0%"></div></div>
+          <div class="meta" id="course-progress-label" style="margin-top:6px;color:#5f6a78;font-size:10.5px">تقدمك في المعاينة: <span id="course-progress-txt">0%</span></div>
+          <div id="syllabus-box" style="margin-top:18px"></div>
+        </div>
+
+        <div class="panel panel-pad">
+          <div class="panel-head">
+            <div>
+              <h2>اختبر فهمك</h2>
+              <p class="meta" style="margin-top:2px">ثلاثة أسئلة من اختبار القسم الثاني — تُصحَّح فورًا مع تفسير لكل إجابة.</p>
+            </div>
+          </div>
+          <div id="quiz-box"></div>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid #dad3c6">
+            <button onclick="gradeQuiz()" class="btn btn-primary">تصحيح الإجابات</button>
+            <button onclick="resetQuiz()" class="btn btn-quiet btn-sm">إعادة المحاولة</button>
+            <div id="quiz-score" class="quiz-summary" style="margin-inline-start:auto"></div>
+          </div>
+        </div>
+        <div id="student-zone" class="hidden"></div>
+      </div>
+
+      <aside class="detail-aside">
+        <div class="buy-card">
+          <div class="buy-card-head"><span>Registration</span><span class="badge badge--brass" id="detail-disc">خصم التأسيس 40%</span></div>
+          <div class="buy-card-body">
+            <div class="buy-price"><b class="price-val" data-egp="2400" data-usd="49" data-sar="185">2,400 ج.م</b><s class="price-old" data-egp="4000">4,000 ج.م</s></div>
+            <p class="buy-note">دفعة واحدة · وصول دائم · شهادة موثقة بعد اجتياز الاختبار النهائي</p>
+            <div class="buy-actions">
+              <button onclick="goCheckout()" id="detail-cta" class="btn btn-primary btn-block">سجّل في البرنامج</button>
+              <button onclick="openAuth()" id="detail-preview-cta" class="btn btn-outline btn-block">حساب مجاني + معاينة</button>
+            </div>
+            <ul class="perks" id="detail-perks">
+              <li>24 ساعة فيديو بجودة 4K وشرائح PDF</li>
+              <li>9 اختبارات تفاعلية مع تفسير الإجابات</li>
+              <li>مشروع محاكاة دائرة توزيع سكنية</li>
+              <li>شهادة إتمام موثقة برمز QR</li>
+              <li>وصول مدى الحياة وتحديثات المنهج</li>
+              <li>ضمان استرداد كامل خلال 14 يومًا</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pay-card">
+          <h3>بوابة دفع آمنة</h3>
+          <div class="pay-marks">
+            <span class="pay-mark">VISA</span><span class="pay-mark">Mastercard</span><span class="pay-mark">PayPal</span><span class="pay-mark">Fawry</span><span class="pay-mark">Vodafone Cash</span>
+          </div>
+          <div class="secure-line"><i class="fa-solid fa-lock" aria-hidden="true"></i> تشفير SSL 256-bit · تحقق 3D Secure</div>
+        </div>
+        <span id="countdown" class="hidden">—</span>
+      </aside>
+    </div>
+  </main>
+  <!-- ===== VIEW: ABOUT ===== -->
+  <main id="view-about" class="view">
+    <div class="ac-page-head">
+      <div class="ac-shell">
+        <nav class="ac-breadcrumb" aria-label="مسار التنقل">
+          <button onclick="go('home')">الرئيسية</button><span>/</span><span style="color:#5f6a78">عن الدكتور</span>
+        </nav>
+        <div class="about-profile">
+          <div class="seal" aria-hidden="true"><span>ع</span></div>
+          <h1>د. عبدالله محمود</h1>
+          <p>أستاذ الهندسة الكهربائية — جامعة القاهرة · زميل IEEE · مستشار طاقة معتمد</p>
+          <div class="profile-tags">
+            <span>دكتوراه أنظمة القوى — 2008</span>
+            <span>ماجستير الآلات الكهربائية — 2003</span>
+            <span>بكالوريوس بمرتبة الشرف — 1999</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ac-shell">
+      <div class="about-grid">
+        <div class="about-block">
+          <h2>المسار الأكاديمي</h2>
+          <ul class="timeline">
+            <li><b>2008 — الآن</b><span>أستاذ الهندسة الكهربائية، جامعة القاهرة. تدريس تحليل الدوائر والآلات وأنظمة القوى لطلاب البكالوريوس والدراسات العليا.</span></li>
+            <li><b>2015 — 2020</b><span>مستشار مشروعات الطاقة الشمسية — بنبان أسوان والعين السخنة.</span></li>
+            <li><b>2012 — 2015</b><span>باحث زائر — معهد الطاقة، جامعة آخن الألمانية.</span></li>
+            <li><b>2008</b><span>دكتوراه أنظمة القوى الكهربائية بتقدير ممتاز مع مرتبة الشرف.</span></li>
+          </ul>
+        </div>
+        <div class="about-block">
+          <h2>إنجازات وأرقام</h2>
+          <ul class="plain-list">
+            <li>45 بحثًا علميًا محكمًا في مجلات IEEE وElsevier.</li>
+            <li>الإشراف على أكثر من 60 رسالة ماجستير ودكتوراه.</li>
+            <li>جائزة الدولة التشجيعية في العلوم الهندسية — 2019.</li>
+            <li>تدريب أكثر من 48,000 طالب في 132 دولة، حضوريًا وإلكترونيًا.</li>
+            <li>مؤلف كتاب «تحليل الدوائر الكهربائية — المنهج التطبيقي».</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="about-quote">
+        <p class="ac-eyebrow" style="justify-content:center">Teaching Philosophy</p>
+        <blockquote>«لا أحفّظ المعادلات — أبني المهندس. كل قانون في دوراتي يبدأ من ظاهرة فيزيائية، يمر بتجربة عملية، وينتهي بمسألة من سوق العمل الحقيقي.»</blockquote>
+        <button onclick="go('courses')" class="btn btn-primary">ادرس مع الدكتور</button>
+      </div>
+    </div>
+  </main>
+  <!-- ===== VIEW: CONTACT ===== -->
+  <main id="view-contact" class="view">
+    <div class="ac-page-head">
+      <div class="ac-shell">
+        <nav class="ac-breadcrumb" aria-label="مسار التنقل">
+          <button onclick="go('home')">الرئيسية</button><span>/</span><span style="color:#5f6a78">تواصل معنا</span>
+        </nav>
+        <p class="ac-eyebrow">Academic Support</p>
+        <h1>تواصل مع الفريق الأكاديمي</h1>
+        <p class="lead">للاستفسار عن المناهج أو الشهادات أو طرق الدفع، اكتب لنا وسيصل رد الفريق خلال يوم عمل واحد.</p>
+      </div>
+    </div>
+
+    <div class="ac-shell">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>بيانات التواصل</h2>
+          <p>الدعم متاح من الأحد إلى الخميس، من 9 صباحًا إلى 6 مساءً بتوقيت القاهرة.</p>
+          <ul class="contact-lines">
+            <li><span>البريد الأكاديمي</span><a href="mailto:support@drabdullah.academy" dir="ltr">support@drabdullah.academy</a></li>
+            <li><span>واتساب الدعم</span><a href="tel:+201002345678" dir="ltr">+20 100 234 5678</a></li>
+            <li><span>المقر</span><b>كلية الهندسة — جامعة القاهرة، الجيزة</b></li>
+          </ul>
+        </div>
+
+        <div class="contact-form">
+          <h2>أرسل رسالتك</h2>
+          <form onsubmit="event.preventDefault(); sendContact();">
+            <div class="form-row">
+              <label for="c-name">الاسم الكامل</label>
+              <input id="c-name" name="name" autocomplete="name" class="ac-field" placeholder="مثال: محمد أحمد السيد">
+            </div>
+            <div class="form-row">
+              <label for="c-email">البريد الإلكتروني</label>
+              <input id="c-email" name="email" type="email" dir="ltr" autocomplete="email" class="ac-field" placeholder="you@example.com">
+            </div>
+            <div class="form-row">
+              <label for="c-msg">نوع الاستفسار</label>
+              <select id="c-topic" class="ac-field">
+                <option>اختيار البرنامج المناسب</option>
+                <option>الشهادات والتوثيق</option>
+                <option>طرق الدفع والفواتير</option>
+                <option>الدعم التقني للمنصة</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="c-msg">الرسالة</label>
+              <textarea id="c-msg" name="message" rows="4" class="ac-field" placeholder="اكتب استفسارك بالتفصيل..."></textarea>
+            </div>
+            <div class="form-row" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px">
+              <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+              <span class="form-hint" style="margin:0">بإرسالك الرسالة توافق على سياسة الخصوصية.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- ===== VIEW: CHECKOUT ===== -->
+  <main id="view-checkout" class="view">
+    <div class="ac-page-head">
+      <div class="ac-shell">
+        <nav class="ac-breadcrumb" aria-label="مسار التنقل">
+          <button onclick="go('home')">الرئيسية</button><span>/</span><button onclick="go('courses')">البرامج</button><span>/</span><span style="color:#5f6a78">إتمام التسجيل</span>
+        </nav>
+        <p class="ac-eyebrow">Secure Registration</p>
+        <h1>إتمام التسجيل</h1>
+        <p class="lead">خطوة واحدة تفصلك عن البرنامج. الدفع مشفر، ويمكنك الاستفادة من ضمان الاسترداد خلال 14 يومًا.</p>
+      </div>
+    </div>
+
+    <div class="ac-shell checkout-grid">
+      <div class="panel panel-pad">
+        <div class="panel-head">
+          <div>
+            <h2>طريقة الدفع</h2>
+            <p class="meta" style="margin-top:2px">اختر الطريقة الأنسب لك — جميع المعاملات مشفرة.</p>
+          </div>
+          <span class="badge badge--ok"><i class="fa-solid fa-lock" aria-hidden="true"></i> اتصال آمن</span>
+        </div>
+
+        <div class="pay-tabs" id="pay-tabs" role="tablist" aria-label="طريقة الدفع">
+          <button type="button" onclick="setPayMethod('card',this)" class="pay-tab active" role="tab" aria-selected="true">بطاقة بنكية</button>
+          <button type="button" onclick="setPayMethod('paypal',this)" class="pay-tab" role="tab" aria-selected="false">PayPal</button>
+          <button type="button" onclick="setPayMethod('local',this)" class="pay-tab" role="tab" aria-selected="false">فوري / فودافون كاش</button>
+        </div>
+
+        <div id="pay-card" style="margin-top:20px">
+          <div class="checkout-field">
+            <label for="cc-name">اسم حامل البطاقة</label>
+            <input id="cc-name" autocomplete="cc-name" placeholder="كما يظهر على البطاقة">
+          </div>
+          <div class="checkout-field" style="margin-top:14px">
+            <label for="cc-num">رقم البطاقة</label>
+            <input id="cc-num" dir="ltr" inputmode="numeric" maxlength="19" autocomplete="cc-number" oninput="maskCard(this)" placeholder="4111 1111 1111 1111" style="text-align:left;letter-spacing:.06em">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+            <div class="checkout-field"><label for="cc-exp">تاريخ الانتهاء</label><input id="cc-exp" dir="ltr" maxlength="5" autocomplete="cc-exp" oninput="maskExp(this)" placeholder="MM/YY" style="text-align:left"></div>
+            <div class="checkout-field"><label for="cc-cvv">رمز التحقق CVV</label><input id="cc-cvv" dir="ltr" type="password" maxlength="4" inputmode="numeric" autocomplete="cc-csc" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="123" style="text-align:left"></div>
+          </div>
+        </div>
+
+        <div id="pay-paypal" class="hidden" style="padding:22px 0 6px;text-align:center">
+          <div style="font-size:26px;font-weight:600;letter-spacing:-.02em"><span style="color:#003087">Pay</span><span style="color:#0079c1">Pal</span></div>
+          <p style="color:#5f6a78;font-size:12px;margin-top:6px">سيتم تحويلك إلى PayPal لإتمام الدفع بأمان.</p>
+          <input id="pp-email" type="email" dir="ltr" class="ac-field" style="max-width:360px;margin:14px auto 0;text-align:left" placeholder="paypal@example.com">
+        </div>
+
+        <div id="pay-local" class="hidden" style="margin-top:18px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <button type="button" onclick="pickLocal(this)" data-l="fawry" class="local-opt ac-field" style="text-align:right;min-height:70px">فوري Fawry<span style="display:block;color:#5f6a78;font-size:10.5px;margin-top:2px">أكثر من 200 ألف منفذ</span></button>
+            <button type="button" onclick="pickLocal(this)" data-l="vodafone" class="local-opt ac-field" style="text-align:right;min-height:70px">فودافون كاش<span style="display:block;color:#5f6a78;font-size:10.5px;margin-top:2px">محفظة إلكترونية</span></button>
+          </div>
+          <div class="checkout-field" style="margin-top:14px">
+            <label for="local-phone">رقم الموبايل</label>
+            <input id="local-phone" dir="ltr" maxlength="11" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="01xxxxxxxxx" style="text-align:left">
+          </div>
+        </div>
+
+        <div class="checkout-note"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> بياناتك لا تُخزَّن على خوادمنا — تُمرَّر مباشرة إلى بوابة الدفع.</div>
+        <button onclick="completePayment()" id="pay-btn" class="btn btn-primary btn-block btn-lg" style="margin-top:18px">إتمام الدفع وتفعيل البرنامج</button>
+        <p style="margin-top:10px;color:#5f6a78;font-size:10.5px;text-align:center">بالضغط على الزر، أنت توافق على شروط الاستخدام وسياسة الاسترداد.</p>
+      </div>
+
+      <aside>
+        <div class="order-summary">
+          <h2>ملخص الطلب</h2>
+          <div class="order-course">الدورة الشاملة في تحليل الدوائر الكهربائية (AC/DC)<span>وصول مدى الحياة + شهادة موثقة</span></div>
+          <div class="order-lines">
+            <div class="order-line"><span>سعر البرنامج</span><span class="price-old" data-egp="4000">4,000 ج.م</span></div>
+            <div class="order-line" style="color:#a9d3bc"><span>خصم التأسيس (40%)</span><span class="price-old" data-egp="1600">- 1,600 ج.م</span></div>
+            <div class="order-line is-total"><span>الإجمالي</span><b class="price-val" data-egp="2400" data-usd="49" data-sar="185">2,400 ج.م</b></div>
+          </div>
+          <p class="order-note">يشمل الوصول إلى جميع المحاضرات والملفات والاختبارات، وتحديثات المنهج المستقبلية. ضمان استرداد كامل خلال 14 يومًا من تاريخ الدفع.</p>
+          <div class="secure-line" style="color:#c2a166"><i class="fa-solid fa-lock" aria-hidden="true"></i> دفع مشفر عبر SSL 256-bit</div>
+        </div>
+        <div class="pay-card" style="margin-top:16px">
+          <h3>وسائل دفع محلية ودولية</h3>
+          <div class="pay-marks"><span class="pay-mark">VISA</span><span class="pay-mark">Mastercard</span><span class="pay-mark">PayPal</span><span class="pay-mark">Fawry</span><span class="pay-mark">Vodafone Cash</span></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <!-- ===== VIEW: ADMIN (الدكتور فقط) ===== -->
+  <main id="view-admin" class="view">
+    <div class="admin-header">
+      <div class="ac-shell">
+        <p class="ac-eyebrow is-light">Faculty Console</p>
+        <h1>لوحة الدكتور</h1>
+        <p>مراجعة طلبات الشهادات، إدارة البرامج والأسعار، ومتابعة الطلاب.</p>
+        <div id="admin-notif" style="margin-top:14px"></div>
+      </div>
+    </div>
+    <div class="ac-shell" style="padding-block:32px 64px">
+      <div class="filter-tabs" id="admin-tabs" style="margin-top:0">
+        <button class="tab-btn active" onclick="adminTab('requests',this)">طلبات الشهادات <span id="req-count"></span></button>
+        <button class="tab-btn" onclick="adminTab('courses',this)">إدارة البرامج</button>
+        <button class="tab-btn" onclick="adminTab('students',this)">الطلاب</button>
+        <button class="tab-btn" onclick="adminTab('add',this)">برنامج جديد</button>
+      </div>
+      <div id="admin-content" style="margin-top:22px"></div>
+    </div>
+  </main>
+
+  <main id="view-my-certs" class="view">
+    <div class="ac-page-head">
+      <div class="ac-shell">
+        <nav class="ac-breadcrumb" aria-label="مسار التنقل">
+          <button onclick="go('home')">الرئيسية</button><span>/</span><span style="color:#5f6a78">شهاداتي</span>
+        </nav>
+        <p class="ac-eyebrow">Verified Credentials</p>
+        <h1>شهاداتي</h1>
+        <p class="lead">تظهر الشهادات المعتمدة هنا بعد اجتياز الاختبار النهائي ومراجعة طلبك من الدكتور.</p>
+      </div>
+    </div>
+    <div class="ac-shell" style="padding-block:32px 64px" id="my-certs-content"></div>
+  </main>
+
+  <main id="view-cert" class="view">
+    <div class="ac-shell" style="max-width:900px;padding-block:48px 64px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px">
+        <div>
+          <p class="ac-eyebrow">Certificate of Completion</p>
+          <h1 style="font-size:34px;margin-top:6px">شهادة إتمامك جاهزة</h1>
+          <p style="color:#5f6a78;font-size:12px;margin-top:4px">نموذج محاكاة — تُولَّد باسم الطالب بعد اجتياز الاختبار النهائي.</p>
+        </div>
+        <span class="badge badge--ok">تم التحقق إلكترونيًا</span>
+      </div>
+
+      <div class="cert-paper" style="padding:34px 38px">
+        <div class="cert-head"><span>Academy of Electrical Engineering</span><span>2026</span></div>
+        <div class="cert-seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>
+        </div>
+        <div style="text-align:center">
+          <div class="cert-kicker">Verified Certificate of Completion</div>
+          <h2 style="font-size:19px;margin-top:14px">تشهد أكاديمية د. عبدالله بأن</h2>
+          <div id="cert-name" class="cert-name" style="display:inline-block;font-family:'Noto Naskh Arabic',serif;font-size:clamp(28px,5vw,44px);font-weight:600;line-height:1.5;margin:8px 0 6px;padding:0 26px 4px">اسم الطالب</div>
+          <p style="color:#3c4a5c;font-size:12.5px;line-height:1.9;max-width:58ch;margin:0 auto">قد أتم بنجاح برنامج <b style="color:#14202f">تحليل الدوائر الكهربائية (AC/DC)</b> — 24 ساعة تدريبية، واجتاز الاختبار النهائي الشامل.</p>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-top:38px">
+          <div style="text-align:center">
+            <div style="font-family:'Noto Naskh Arabic',serif;font-size:19px;color:#14202f">ع. محمود</div>
+            <div class="cert-sign">د. عبدالله محمود — مدير الأكاديمية</div>
+          </div>
+          <div style="text-align:center">
+            <div class="cert-qr" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="#14202f"><path d="M2 2h12v12H2zM4 4v8h8V4zM7 7h2v2H7zM26 2h12v12H26zM28 4v8h8V4zM31 7h2v2h-2zM2 26h12v12H2zM4 28v8h8v-8zM7 31h2v2H7zM17 3h3v3h-3zM17 9h3v3h-3zM17 16h3v3h-3zM23 17h3v3h-3zM29 17h3v3h-3zM17 23h3v3h-3zM23 23h3v3h-3zM17 30h3v3h-3zM23 30h3v3h-3zM29 30h3v3h-3zM35 17h3v3h-3zM35 23h3v3h-3zM35 30h3v3h-3zM17 36h3v3h-3zM29 36h3v3h-3z"/></svg>
+            </div>
+            <div style="font-size:9.5px;color:#5f6a78;margin-top:6px" id="cert-code">رقم التوثيق: ABD-2026-000000</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-family:'Noto Naskh Arabic',serif;font-size:22px;color:#8c6127">✳</div>
+            <div class="cert-sign">ختم الأكاديمية</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
+        <button onclick="window.print()" class="btn btn-primary">طباعة / حفظ PDF</button>
+        <button onclick="go('detail')" class="btn btn-outline">العودة إلى البرنامج</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== EXAMS ===== -->
+  <main id="view-exams" class="view">
+    <div class="ac-page-head">
+      <div class="ac-shell">
+        <nav class="ac-breadcrumb" aria-label="مسار التنقل">
+          <button onclick="go('home')">الرئيسية</button><span>/</span><span style="color:#5f6a78">الاختبارات</span>
+        </nav>
+        <p class="ac-eyebrow">Assessments</p>
+        <h1>الاختبارات والدرجات</h1>
+        <p class="lead">اختبارات كل قسم، ودرجاتك، وسجل المحاولات. اجتياز الاختبار النهائي شرط لطلب الشهادة.</p>
+      </div>
+    </div>
+    <div class="ac-shell exams-shell" id="exams-content"></div>
+  </main>
+
+  <!-- ===== WISHLIST ===== -->
+  <main id="view-wishlist" class="view">
+    <div class="ac-page-head">
+      <div class="ac-shell">
+        <nav class="ac-breadcrumb" aria-label="مسار التنقل">
+          <button onclick="go('home')">الرئيسية</button><span>/</span><span style="color:#5f6a78">المفضلة</span>
+        </nav>
+        <p class="ac-eyebrow">Saved Programs</p>
+        <h1>قائمة المفضلة</h1>
+        <p class="lead">البرامج التي حفظتها لمراجعتها لاحقًا. احفظ ما يناسب مستواك ثم عد إليه عندما تكون جاهزًا.</p>
+      </div>
+    </div>
+    <div class="ac-shell exams-shell" id="wishlist-content"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="ac-shell">
+      <div class="site-footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-mark" aria-hidden="true">ع</span>
+            <span><span class="brand-name">أكاديمية د. عبدالله</span><span class="brand-sub">Academy of Electrical Engineering</span></span>
+          </div>
+          <p class="footer-about">منصة تعليم هندسة الكهرباء باللغة العربية — محاضرات جامعية منظمة، اختبارات مصححة، وشهادات موثقة برمز تحقق.</p>
+        </div>
+        <div class="footer-col">
+          <h3>الأكاديمية</h3>
+          <button onclick="go('home')">الرئيسية</button>
+          <button onclick="go('courses')">البرامج</button>
+          <button onclick="go('about')">عن الدكتور</button>
+          <button onclick="go('contact')">تواصل معنا</button>
+        </div>
+        <div class="footer-col">
+          <h3>البرامج</h3>
+          <button onclick="openCourse('circuits')">تحليل الدوائر AC/DC</button>
+          <button onclick="openCourse('machines')">الآلات الكهربائية</button>
+          <button onclick="openCourse('power')">أنظمة القوى</button>
+          <button onclick="go('exams')">الاختبارات والدرجات</button>
+        </div>
+        <div class="footer-col">
+          <h3>العملة والدفع</h3>
+          <div class="currency-row" id="currency-footer">
+            <button class="cur-btn bg-white/10" onclick="setCurrency('EGP')" data-cur="EGP">EGP</button>
+            <button class="cur-btn" onclick="setCurrency('USD')" data-cur="USD">USD</button>
+            <button class="cur-btn" onclick="setCurrency('SAR')" data-cur="SAR">SAR</button>
+          </div>
+          <div class="footer-pay">VISA · Mastercard · PayPal<br>Fawry · Vodafone Cash</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> أكاديمية د. عبدالله للهندسة الكهربائية. جميع الحقوق محفوظة.</span>
+        <a href="mailto:support@drabdullah.academy" dir="ltr">support@drabdullah.academy</a>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== AUTH MODAL ===== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-[60] modal-bg flex items-center justify-center p-4" onclick="if(event.target===this)closeAuth()">
+    <div class="ac-modal w-full max-w-[430px] relative success-pop max-h-[92vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button onclick="closeAuth()" class="modal-close" aria-label="إغلاق">×</button>
+
+      <div class="auth-head">
+        <div class="auth-seal" aria-hidden="true">ع</div>
+        <h2 id="auth-title">أنشئ حسابك الطلابي</h2>
+        <p id="auth-sub">انضم إلى 48,000 مهندس حول العالم</p>
+      </div>
+
+      <div class="role-switch">
+        <button type="button" class="role-tab active" id="role-student" onclick="setRole('student')">طالب</button>
+        <button type="button" class="role-tab" id="role-admin" onclick="setRole('admin')">دخول الدكتور</button>
+      </div>
+
+      <div id="admin-pass-row" class="hidden" style="margin-top:14px">
+        <input id="auth-admin-email" type="hidden" value="admin@academy">
+        <div class="auth-field">
+          <label for="auth-admin-pass">كلمة مرور لوحة الدكتور</label>
+          <input id="auth-admin-pass" type="password" dir="ltr" placeholder="•••••" style="text-align:center;letter-spacing:.28em">
+        </div>
+        <button onclick="submitAuth()" class="btn btn-primary btn-block" style="margin-top:14px">دخول لوحة الدكتور</button>
+        <p class="auth-fine">بيئة عرض تجريبية — كلمة المرور: 12345</p>
+      </div>
+
+      <div id="student-fields">
+        <button type="button" onclick="googleAuth()" class="auth-google" style="margin-top:14px">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.4a7.2 7.2 0 0 1 0-4.8V6.5h-4a12 12 0 0 0 0 11z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5A12 12 0 0 0 1.3 6.5l4 3.1C6.3 6.8 8.9 4.8 12 4.8z"/></svg>
+          المتابعة باستخدام Google
+        </button>
+
+        <div class="auth-divider">أو بالبريد الإلكتروني</div>
+
+        <div class="auth-switch">
+          <div class="auth-tab active" id="mode-register" onclick="setAuthMode('register')">حساب جديد</div>
+          <div class="auth-tab" id="mode-login" onclick="setAuthMode('login')">تسجيل الدخول</div>
+        </div>
+
+        <div id="fld-name" style="margin-top:14px">
+          <div class="auth-field">
+            <label for="auth-name">الاسم الكامل</label>
+            <input id="auth-name" autocomplete="name" placeholder="مثال: محمد أحمد السيد">
+          </div>
+          <div class="auth-field" style="margin-top:11px">
+            <label for="auth-email">البريد الإلكتروني</label>
+            <input id="auth-email" type="email" dir="ltr" autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="auth-field" style="margin-top:11px">
+            <label for="auth-pass">كلمة المرور</label>
+            <input id="auth-pass" type="password" dir="ltr" autocomplete="new-password" placeholder="8 أحرف على الأقل">
+          </div>
+
+          <div id="verify-row" class="hidden" style="margin-top:12px;padding:12px;border:1px solid #e5c98f;background:#faf2df">
+            <div class="auth-field">
+              <label for="auth-code">رمز التحقق (6 أرقام)</label>
+              <input id="auth-code" dir="ltr" maxlength="6" inputmode="numeric" placeholder="000000" style="text-align:center;letter-spacing:.3em">
+            </div>
+            <button onclick="confirmVerifyCode()" class="btn btn-primary btn-block btn-sm" style="margin-top:10px">تأكيد الرمز</button>
+            <button onclick="resendCode()" class="btn btn-quiet btn-block btn-sm" style="margin-top:6px">إعادة إرسال الرمز</button>
+          </div>
+
+          <button id="auth-submit-btn" onclick="submitAuth()" class="btn btn-primary btn-block auth-submit">إنشاء الحساب</button>
+          <p class="auth-fine"><button onclick="forgotPass()">نسيت كلمة المرور؟</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GOOGLE OAUTH MODAL ===== -->
+  <div id="google-modal" class="hidden fixed inset-0 z-[75] modal-bg flex items-center justify-center p-4">
+    <div class="ac-modal w-full max-w-[380px] text-center success-pop" role="dialog" aria-modal="true">
+      <div style="width:40px;height:40px;margin:0 auto 10px;display:grid;place-items:center;border:1px solid #dad3c6;background:#fff">
+        <svg viewBox="0 0 24 24" style="width:20px;height:20px" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.4a7.2 7.2 0 0 1 0-4.8V6.5h-4a12 12 0 0 0 0 11z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5A12 12 0 0 0 1.3 6.5l4 3.1C6.3 6.8 8.9 4.8 12 4.8z"/></svg>
+      </div>
+      <h3 style="font-family:'Noto Naskh Arabic',serif;font-size:22px">تسجيل الدخول عبر Google</h3>
+      <p style="color:#5f6a78;font-size:11.5px;margin-top:4px">اختر الحساب للمتابعة إلى أكاديمية د. عبدالله.</p>
+      <div id="google-accounts" style="margin-top:14px;display:flex;flex-direction:column;gap:6px;text-align:right"></div>
+      <div style="margin-top:12px"><input id="google-email" dir="ltr" class="ac-field" style="text-align:left" placeholder="you@gmail.com"></div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button onclick="confirmGoogle()" class="btn btn-primary" style="flex:1">متابعة</button>
+        <button onclick="document.getElementById('google-modal').classList.add('hidden')" class="btn btn-quiet" style="flex:1">إلغاء</button>
+      </div>
+      <p style="color:#5f6a78;font-size:9.5px;line-height:1.7;margin-top:10px">وضع معاينة — يتطلب OAuth حقيقي Client ID عند النشر للإنتاج.</p>
+    </div>
+  </div>
+
+  <div id="success-modal" class="hidden fixed inset-0 z-[70] modal-bg flex items-center justify-center p-4">
+    <div class="ac-modal w-full max-w-md text-center success-pop">
+      <svg style="width:76px;height:76px;margin:0 auto" viewBox="0 0 52 52" aria-hidden="true">
+        <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none" stroke="#1d6b4e" stroke-width="2.5" />
+        <path class="checkmark-check" fill="none" stroke="#1d6b4e" stroke-width="3.5" stroke-linecap="round" d="M14 27l8 8 16-16" />
+      </svg>
+      <h2 style="font-size:25px;margin-top:14px">تم الدفع بنجاح</h2>
+      <p style="color:#5f6a78;font-size:12px;margin-top:5px">تم تفعيل البرنامج — جارٍ تجهيز شهادتك المعتمدة.</p>
+      <div class="progress-track" style="margin-top:20px"><div id="cert-bar" class="progress-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div id="toast-box" class="fixed bottom-6 right-1/2 translate-x-1/2 sm:translate-x-0 sm:right-6 z-[80] space-y-2 w-[92%] sm:w-auto"></div>
+
+  <script>
+        /* ============ STATE ============ */
+        /* ===== DB LAYER — تخزين موحد جاهز لـ Supabase =====
+           الجداول: users|session|enroll|exams|attempts|grades|reqs|
+           courses|overrides|audit|verify — نفس أسماء جداول SQL لاحقاً */
+        const SUPABASE_URL = "";
+        const SUPABASE_ANON_KEY = "";
+        const USE_REMOTE = false;
+        const ADMIN_EMAIL = 'admin@academy';
+        const ADMIN_PASSWORD = '12345';
+        const TBL = { users: 'daa_users_v2', session: 'daa_session_v1', enroll: 'daa_enroll_v1', progress: 'daa_progress_v1', exams: 'daa_exams_v1', attempts: 'daa_attempts_v1', grades: 'daa_grades_v1', reqs: 'daa_cert_requests_v1', courses: 'daa_courses_v1', overrides: 'daa_course_overrides_v1', audit: 'daa_audit_v1', verify: 'daa_verify_v1' };
+        const DB = {
+          read(k, fb) { try { var v = localStorage.getItem(TBL[k]); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } },
+          write(k, v) { try { localStorage.setItem(TBL[k], JSON.stringify(v)); } catch (e) { } },
+          all(k) { return this.read(k, []); },
+          saveAll(k, arr) { this.write(k, arr); },
+          insert(k, row) { var a = this.all(k); row.id = row.id || ('r' + Date.now() + Math.floor(Math.random() * 9999)); row.createdAt = row.createdAt || Date.now(); a.push(row); this.saveAll(k, a); audit('insert', k, row.id); return row; },
+          update(k, id, patch) { var a = this.all(k); for (var i = 0; i < a.length; i++) { if (a[i].id === id) { for (var f in patch) a[i][f] = patch[f]; a[i].updatedAt = Date.now(); this.saveAll(k, a); audit('update', k, id); return a[i]; } } return null; },
+          remove(k, id) { var a = this.all(k).filter(function (x) { return x.id !== id; }); this.saveAll(k, a); audit('delete', k, id); },
+          find(k, fn) { return this.all(k).filter(fn); },
+          one(k, fn) { var a = this.find(k, fn); return a.length ? a[0] : null; }
+        };
+        const LS_COURSES = TBL.courses, LS_REQS = TBL.reqs, LS_USERS = TBL.users, LS_COURSE_OV = TBL.overrides;
+        var state = { user: null, isAdmin: false, authRole: 'student', authMode: 'register', currency: 'EGP', payMethod: 'card', localChoice: 'fawry', doneLessons: new Set([]), quizAnswers: {}, courseFilter: 'all', enrolled: false, certName: '', adminTab: 'requests', editingCourse: null, examSession: null, lastCourse: 'circuits', pendingCourse: null, myEnrollments: [] };
+        var certRequests = DB.all('reqs');
+        function saveRequests() { DB.saveAll('reqs', certRequests); }
+        function loadCustomCourses() { return DB.all('courses'); }
+        function saveCustomCourses(list) { DB.saveAll('courses', list); }
+        function loadOverrides() { try { return JSON.parse(localStorage.getItem(TBL.overrides) || '{}'); } catch (e) { return {}; } }
+        function saveOverrides(o) { try { localStorage.setItem(TBL.overrides, JSON.stringify(o)); } catch (e) { } }
+        function allUsers() { return DB.all('users'); }
+        function saveUserRecord(u) { try { var arr = DB.all('users'); var i = -1; for (var k = 0; k < arr.length; k++) { if (arr[k].email === u.email) i = k; } if (i >= 0) { for (var f in u) arr[i][f] = u[f]; } else { u.id = u.id || ('u' + Date.now()); arr.push(u); } DB.saveAll('users', arr); } catch (e) { } }
+        function getUser(email) { var _e = (email || '').toLowerCase(); return DB.one('users', function (u) { return (u.email || '').toLowerCase() === _e; }); }
+        function audit(action, table, refId) { try { var a = DB.all('audit'); a.push({ id: 'a' + Date.now(), action: action, table: table, ref: refId || '', by: (state && state.user ? state.user.email : 'guest'), at: Date.now() }); if (a.length > 300) a = a.slice(a.length - 300); DB.saveAll('audit', a); } catch (e) { } }
+        function hashPass(p) { var h = 5381; p = 'daa$' + p; for (var i = 0; i < p.length; i++) { h = ((h << 5) + h + p.charCodeAt(i)) | 0; } return 'h' + (h >>> 0).toString(16); }
+        function myRequest() { if (!state.user) return null; return certRequests.find(r => r.email === state.user.email) || null; }
+        function certStatus() { const r = myRequest(); return r ? r.status : 'none'; }
+        function seedExams() {
+          if (DB.all('exams').length) return;
+          DB.saveAll('exams', [
+            {
+              id: 'ex-mid', courseId: 'circuits', title: 'اختبار منتصف الدورة', desc: 'أوم وكيرشوف والعقد والشبكات', duration: 20, pass: 60, published: true, questions: [
+                { q: 'مقاومة 220Ω يمر بها 0.5A. الجهد؟', opts: ['110V', '440V', '55V', '220V'], a: 0 },
+                { q: 'مجموع الجهود حول حلقة مغلقة (KVL) يساوي:', opts: ['صفر', 'مجموع التيارات', 'أكبر جهد', 'عدد المقاومات'], a: 0 },
+                { q: '6Ω و 3Ω توازي. المكافئة:', opts: ['9Ω', '4.5Ω', '2Ω', '18Ω'], a: 2 },
+                { q: 'أقصى قدرة تنتقل عندما مقاومة الحمل:', opts: ['صفر', 'لا نهائية', 'تساوي الداخلية', 'ضعفها'], a: 2 },
+                { q: 'وحدة السعة:', opts: ['هنري', 'فاراد', 'تسلا', 'سيمنز'], a: 1 }]
+            },
+            {
+              id: 'ex-ac', courseId: 'circuits', title: 'اختبار التيار المتردد', desc: 'الممانعة والرنين ومعامل القدرة', duration: 25, pass: 60, published: true, questions: [
+                { q: 'RLC تسلسل: R=30 و XL=40 و XC=0. الممانعة؟', opts: ['30', '50', '70', '10'], a: 1 },
+                { q: 'مكثف 68µF على 50Hz. مفاعلته؟', opts: ['46.8Ω', '21.4Ω', '68Ω', '4.68Ω'], a: 0 },
+                { q: 'حمل بمعامل قدرة 0.6 متأخر. التصحيح:', opts: ['مقاومة تسلسل', 'مكثف توازي', 'ملف توازي', 'مصدر DC'], a: 1 },
+                { q: 'عند الرنين (تسلسل) الممانعة:', opts: ['عظمى', 'صغرى = R', 'صفر', 'لا نهائية'], a: 1 },
+                { q: 'القدرة الفعالة P تساوي:', opts: ['VI', 'VI cosφ', 'VI sinφ', 'V²/I'], a: 1 }]
+            },
+            {
+              id: 'ex-final', courseId: 'circuits', title: 'الامتحان النهائي الشامل', desc: 'شامل — النجاح شرط لطلب الشهادة', duration: 30, pass: 70, published: true, questions: [
+                { q: '2Ω تسلسل مع توازي 4Ω و 4Ω. المكافئة؟', opts: ['4Ω', '6Ω', '10Ω', '2Ω'], a: 0 },
+                { q: 'ثيفنن تستبدل الشبكة بـ:', opts: ['مصدر تيار', 'جهد + مقاومة تسلسل', 'مقاومة فقط', 'مصدرين'], a: 1 },
+                { q: '3 فاز نجمة: خط 400V. الوجه؟', opts: ['400V', '231V', '690V', '133V'], a: 1 },
+                { q: 'محول 10:1 وابتدائي 220V. الثانوي؟', opts: ['22V', '2200V', '110V', '44V'], a: 0 },
+                { q: 'جهاز الحماية من زيادة التيار؟', opts: ['فولتميتر', 'قاطع آلي', 'مكثف', 'محول'], a: 1 },
+                { q: 'تردد الرنين f₀ يساوي:', opts: ['1/(2π√LC)', '2π√LC', '√(L/C)', 'L/C'], a: 0 }]
+            }
+          ]);
+        }
+        function restoreSession() { try { var s = DB.read('session', null); if (s && s.email) { var u = getUser(s.email); if (u) { state.user = { name: u.name, email: u.email, provider: u.provider || 'email', verified: u.verified !== false }; state.isAdmin = (u.role === 'admin'); var en = DB.one('enroll', function (e) { return e.email === u.email; }); state.enrolled = !!en; try { loadProgressNow(); } catch (e2) { } } } } catch (e) { } }
+        const CUR = { EGP: { s: 'ج.م', r: 1 }, USD: { s: '$', r: 0.0205 }, SAR: { s: 'ر.س', r: 0.077 } };
+        function fmt(egp) { const c = CUR[state.currency]; if (state.currency === 'EGP') return Number(egp).toLocaleString('ar-EG') + ' ج.م'; const v = egp * c.r; return state.currency === 'USD' ? '$' + v.toFixed(0) : v.toFixed(0) + ' ر.س'; }
+        /* ============ DATA ============ */
+        const FEATURES = [
+          { t: 'منهج يبدأ من الفيزياء', d: 'كل قانون يُشتق من ظاهرة يمكن تصورها قبل كتابة المعادلة — لا حفظ ولا اختصارات تُفقد الطالب أساسه.' },
+          { t: 'مسائل من سوق العمل', d: 'أكثر من 400 مسألة محلولة مأخوذة من لوحات التوزيع والمحطات والمشروعات الفعلية، بخطوات حل ثابتة.' },
+          { t: 'اختبارات تُصحَّح فورًا', d: 'بنك أسئلة لكل قسم، تصحيح آلي، وتفسير مكتوب لكل إجابة — تعرف موضع الخطأ قبل الانتقال.' },
+          { t: 'شهادة موثقة برمز تحقق', d: 'شهادة إتمام تحمل اسمك ورقم توثيق دائم، يمكن لأي جهة التحقق منها إلكترونيًا.' },
+          { t: 'وصول دائم وتحديثات', d: 'دفعة واحدة، ووصول إلى المحتوى وتحديثات المنهج دون رسوم متكررة أو مواعيد انتهاء.' },
+          { t: 'إشراف أكاديمي مباشر', d: 'مراجعة الطلبات والدرجات من د. عبدالله وفريقه، ولقاء شهري مفتوح لأسئلة الطلاب.' }
+        ];
+        const COURSES = [
+          { id: 'circuits', code: 'EE 201', cat: 'circuits', catLabel: 'دوائر كهربائية', badge: 'البرنامج الأساسي', bc: '', icon: 'EE', grad: 'var(--navy)', title: 'الدورة الشاملة في تحليل الدوائر الكهربائية (AC/DC)', desc: 'من قانون أوم وقوانين كيرشوف حتى تحليل التردد والرنين — 32 محاضرة و9 اختبارات ومشاريع محاكاة.', meta: '32 محاضرة • 24 ساعة • 19,350 طالب', rating: '4.9 (8,214)', price: 2400, old: 4000, featured: true },
+          { id: 'machines', code: 'EE 305', cat: 'machines', catLabel: 'آلات ومحاكاة', badge: 'جديد', bc: '', icon: 'MA', grad: 'var(--navy)', title: 'الآلات الكهربائية: المحولات والمحركات', desc: 'المحولات أحادية وثلاثية الأوجه، محركات الحث والتيار المستمر — حسابات اللف والكفاءة ومنحنيات العزم.', meta: '26 محاضرة • 19 ساعة • 9,480 طالب', rating: '4.8 (3,905)', price: 2100, old: 3500 },
+          { id: 'power', code: 'EE 410', cat: 'power', catLabel: 'قوى وطاقة', badge: 'احترافي', bc: '', icon: 'PW', grad: 'var(--navy)', title: 'أنظمة القوى الكهربائية والحماية', desc: 'حسابات القصر، نظم per-unit، مرحلات الحماية، وتصميم شبكات التوزيع وفق كود IEC.', meta: '30 محاضرة • 22 ساعة • 7,120 طالب', rating: '4.9 (2,740)', price: 2800, old: 4500 },
+          { id: 'control', code: 'EE 320', cat: 'circuits', catLabel: 'دوائر وتحكم', badge: 'مطلوب في السوق', bc: '', icon: 'CT', grad: 'var(--navy)', title: 'أنظمة التحكم الآلي Classic + PLC', desc: 'دوال التحويل، استقرار Routh، تصميم PID، وبرمجة PLC بلغة Ladder على محاكي صناعي.', meta: '24 محاضرة • 18 ساعة • 6,300 طالب', rating: '4.7 (1,980)', price: 1900, old: 3200 },
+          { id: 'solar', code: 'EE 415', cat: 'power', catLabel: 'قوى وطاقة', badge: 'الطاقة المتجددة', bc: '', icon: 'PV', grad: 'var(--navy)', title: 'تصميم أنظمة الطاقة الشمسية', desc: 'حساب الأحمال، اختيار الألواح والإنفرتر والبطاريات، ودراسة جدوى محطة 100kW خطوة بخطوة.', meta: '20 محاضرة • 15 ساعة • 11,200 طالب', rating: '4.9 (4,120)', price: 1700, old: 2900 },
+          { id: 'matlab', code: 'EE 210', cat: 'machines', catLabel: 'آلات ومحاكاة', badge: 'مهارات حاسوبية', bc: '', icon: 'MT', grad: 'var(--navy)', title: 'MATLAB و Simulink للمهندس الكهربائي', desc: 'محاكاة الدوائر والآلات وأنظمة التحكم — من الصفر حتى مشروع تخرج كامل بالمحاكاة.', meta: '22 محاضرة • 16 ساعة • 8,900 طالب', rating: '4.8 (3,310)', price: 1500, old: 2600 }
+        ];
+        const TESTIMONIALS = [
+          { n: 'م. سارة الحربي', c: 'الرياض، السعودية', t: 'كنت راسبة في مادة الدوائر مرتين. بعد دورة د. عبدالله جبت امتياز — شرحه يخلي المعقد بديهي. الشهادة ساعدتني أتوظف في شركة مقاولات.', s: 5 },
+          { n: 'م. يوسف النجار', c: 'القاهرة، مصر', t: 'أفضل استثمار عملته. الاختبارات التفاعلية كشفت نقاط ضعفي قبل الامتحان. خلصت الدورة في شهرين وطبعت الشهادة وعلقتها في مكتبي.', s: 5 },
+          { n: 'م. ليان خالد', c: 'دبي، الإمارات', t: 'أدرس وأشتغل بنفس الوقت، فكان الوصول مدى الحياة مثالياً. الدعم رد عليّ في نفس اليوم لما واجهت مشكلة في الدفع عبر فوري.', s: 5 }
+        ];
+        const SYLLABUS = [
+          {
+            t: 'القسم 1: مدخل إلى الدوائر الكهربائية', d: 'الأساس الذي يُبنى عليه كل شيء — الكميات، القوانين، وطرق التحليل', lessons: [
+              { t: '1.1 — مرحباً بك: خريطة الطريق + تحميل المنهج PDF', type: 'video', dur: '45 دقيقة', free: true },
+              { t: '1.2 — الجهد والتيار والقدرة: الفهم الفيزيائي + قانون أوم', type: 'video', dur: '62 دقيقة', free: true },
+              { t: '1.3 — ملف المنهج الكامل + جداول القوانين (PDF)', type: 'pdf', dur: '18 صفحة' }]
+          },
+          {
+            t: 'القسم 2: تحليل التيار المتردد (AC)', d: 'الأطوار، الممانعة، القدرة الفعلية والرد فعلية، والرنين', lessons: [
+              { t: '2.1 — الإشارات الجيبية والأطوار (Phasors) بالتفصيل', type: 'video', dur: '70 دقيقة' },
+              { t: '2.2 — الممانعة Z ودوائر RLC تسلسل وتوازي', type: 'video', dur: '78 دقيقة' },
+              { t: '2.3 — القدرة في AC ومعامل القدرة + تصحيحه عملياً', type: 'video', dur: '66 دقيقة' },
+              { t: '2.4 — اختبار القسم الثاني: 15 سؤالاً (النجاح 70%)', type: 'quiz', dur: '30 دقيقة' }]
+          },
+          {
+            t: 'القسم 3: نظريات الشبكات المتقدمة', d: 'عقد، شبكات، ثيفنن ونورتن، والتراكب — بمسائل وزارية', lessons: [
+              { t: '3.1 — تحليل العقد والشبكات (Nodal & Mesh) بخطوات ثابتة', type: 'video', dur: '74 دقيقة' },
+              { t: '3.2 — ثيفنن ونورتن ونقل أقصى قدرة + 20 مسألة محلولة', type: 'video', dur: '82 دقيقة' }]
+          },
+          {
+            t: 'القسم 4: الدوائر ثلاثية الأوجه', d: 'توصيلات نجمة ودلتا وحسابات القدرة ثلاثية الأوجه', lessons: [
+              { t: '4.1 — منظومات 3-Phase: نجمة Y ودلتا Δ', type: 'video', dur: '68 دقيقة' },
+              { t: '4.2 — مشروع التخرج المصغر: تصميم لوحة توزيع شقة سكنية', type: 'project', dur: 'مشروع عملي' }]
+          },
+          {
+            t: 'القسم 5: تحليل التردد + الامتحان النهائي والشهادة', d: 'دوال التحويل، بود، والرنين — ثم شهادتك', lessons: [
+              { t: '5.1 — استجابة التردد ومخطط بود + دائرة الرنين', type: 'video', dur: '71 دقيقة' },
+              { t: '5.2 — الامتحان النهائي الشامل + إصدار الشهادة المعتمدة', type: 'quiz', dur: '60 دقيقة' }]
+          }
+        ];
+        const QUIZ = [
+          { q: 'دائرة RLC تسلسل: R=30Ω و X_L=40Ω و X_C=0. ما مقدار الممانعة الكلية Z؟', opts: ['30Ω', '50Ω', '70Ω', '10Ω'], a: 1, why: 'Z = √(R² + (XL−XC)²) = √(900+1600) = 50Ω.' },
+          { q: 'مكثف C=68µF يعمل على تردد 50Hz. ما مفاعلته السعوية X_C تقريباً؟', opts: ['46.8Ω', '21.4Ω', '68Ω', '4.68Ω'], a: 0, why: 'Xc = 1/(2πfC) = 1/(2π×50×68×10⁻⁶) ≈ 46.8Ω.' },
+          { q: 'حمل يعمل بمعامل قدرة 0.6 متأخر. التصحيح الأمثل يكون بـ:', opts: ['مقاومة تسلسل', 'مكثف توازي', 'ملف توازي', 'مصدر DC'], a: 1, why: 'المكثف على التوازي يمد الحمل بقدرة رد فعلية سالبة ترفع معامل القدرة.' }
+        ];
+        /* ============ NAVIGATION ============ */
+        var CURRENT_VIEW = 'home';
+        function go(view) {
+          const valid = ['home', 'courses', 'detail', 'about', 'contact', 'checkout', 'cert', 'admin', 'my-certs', 'exams'];
+          if (valid.indexOf(view) === -1) view = 'home';
+          if (view === 'admin' && !state.isAdmin) { toast('هذه الصفحة للدكتور فقط — سجل دخول الأدمن أولاً'); openAuth('admin'); return; }
+          CURRENT_VIEW = view;
+          const views = document.querySelectorAll('.view');
+          views.forEach(v => { v.classList.remove('active'); v.style.display = 'none'; });
+          const el = document.getElementById('view-' + view);
+          if (el) { el.classList.add('active'); el.style.display = 'block'; }
+          else { const h = document.getElementById('view-home'); if (h) { h.classList.add('active'); h.style.display = 'block'; } CURRENT_VIEW = 'home'; view = 'home'; }
+          document.querySelectorAll('.nav-link').forEach(b => {
+            const key = b.getAttribute('data-nav');
+            const on = key === view || ((view === 'detail' || view === 'checkout' || view === 'cert') && key === 'courses');
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-current', on ? 'page' : 'false');
+          });
+          const mm = document.getElementById('mobile-menu');
+          if (mm) mm.classList.remove('is-open');
+          const mt = document.getElementById('menu-toggle');
+          if (mt) { mt.setAttribute('aria-expanded', 'false'); mt.setAttribute('aria-label', 'فتح القائمة'); }
+          try { if (('#' + view) !== location.hash) history.replaceState(null, '', '#' + view); } catch (e) { }
+          window.scrollTo(0, 0);
+          const bar = document.getElementById('route-bar');
+          if (bar) {
+            bar.style.transition = 'none'; bar.style.width = '0%'; bar.style.opacity = '1';
+            requestAnimationFrame(() => { requestAnimationFrame(() => { bar.style.transition = 'width .45s ease'; bar.style.width = '100%'; setTimeout(() => { bar.style.opacity = '0'; }, 500); }); });
+          }
+        }
+        function toggleMobileMenu() {
+          const mm = document.getElementById('mobile-menu');
+          const btn = document.getElementById('menu-toggle');
+          if (!mm) return;
+          const open = mm.classList.toggle('is-open');
+          if (btn) {
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+          }
+        }
+        /* ============ RENDER: home ============ */
+        function renderHome() {
+          document.getElementById('features-grid').innerHTML = FEATURES.map((f, i) =>
+            '<div class="feature" role="listitem">'
+            + '<div class="feature-num">' + String(i + 1).padStart(2, '0') + '</div>'
+            + '<div><h3>' + f.t + '</h3><p>' + f.d + '</p></div></div>').join('');
+          document.getElementById('features-grid').setAttribute('role', 'list');
+          const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+          document.getElementById('testimonials-grid').innerHTML = TESTIMONIALS.map(t => {
+            const initials = (t.n || '').replace(/^م\.\s*/, '').trim().charAt(0) || 'ط';
+            return '<figure class="quote">'
+              + '<div class="quote-stars">' + star.repeat(t.s || 5) + '</div>'
+              + '<div class="quote-mark" aria-hidden="true">”</div>'
+              + '<blockquote>«' + t.t + '»</blockquote>'
+              + '<figcaption><span class="quote-avatar">' + initials + '</span><span><span class="quote-name">' + t.n + '</span><span class="quote-city">' + t.c + '</span></span></figcaption>'
+              + '</figure>';
+          }).join('');
+        }
+        /* ============ RENDER: courses ============ */
+        function acEsc(s) {
+          return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function acStars() {
+          return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.6l1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+        }
+        function acCoursePlate(cat) {
+          if (cat === 'machines') {
+            return '<svg viewBox="0 0 260 84" aria-hidden="true" fill="none" stroke="#c2a166" stroke-width="1.2">'
+              + '<circle cx="62" cy="42" r="23"/><circle cx="62" cy="42" r="9"/>'
+              + '<path d="M85 42h38M123 28h24v28h-24zM147 42h30M177 34l14 8-14 8"/>'
+              + '<path d="M38 20v-8M86 20v-8M38 64v8M86 64v8" stroke="#e5d7bd" opacity=".5"/>'
+              + '<path d="M196 62h52M196 56h52" stroke="#e5d7bd" opacity=".35"/></svg>';
+          }
+          if (cat === 'power') {
+            return '<svg viewBox="0 0 260 84" aria-hidden="true" fill="none" stroke="#c2a166" stroke-width="1.2">'
+              + '<path d="M48 78L78 10l30 68M78 10l-14 68M78 10l14 68"/>'
+              + '<path d="M52 38h52M46 54h64M39 70h78" stroke="#e5d7bd" opacity=".6"/>'
+              + '<path d="M108 20c34-8 66-8 98 0M108 30c34-8 66-8 98 0" stroke="#e5d7bd" opacity=".4"/>'
+              + '<path d="M206 78V28h24v50M218 28V14M212 14h12"/></svg>';
+          }
+          return '<svg viewBox="0 0 260 84" aria-hidden="true" fill="none" stroke="#c2a166" stroke-width="1.2">'
+            + '<path d="M12 62h36V30h34M118 30h30M186 30h30v32h32"/>'
+            + '<path d="M48 30l7-9 8 18 8-18 8 18 8-18 8 18 7-9" stroke-width="1.5"/>'
+            + '<path d="M148 22a8 8 0 0 1 16 0a8 8 0 0 1 16 0" stroke-width="1.5"/>'
+            + '<path d="M186 22v20M196 22v20" stroke-width="1.5"/>'
+            + '<circle cx="112" cy="62" r="10"/><path d="M106 62c2-5 4-5 6 0s4 5 6 0"/>'
+            + '<path d="M12 62h36" stroke="#e5d7bd" opacity=".5"/></svg>';
+        }
+        function acEnroll(id) {
+          try { if (typeof quickEnroll === 'function') { quickEnroll(id); return; } } catch (e) { }
+          try { if (window.quickEnroll) { window.quickEnroll(id); return; } } catch (e) { }
+          try { openAuth(); } catch (e) { }
+        }
+        window.acEnroll = acEnroll;
+        function renderCourses(filter, keepTab) {
+          filter = filter || state.courseFilter || 'all';
+          state.courseFilter = filter;
+          const q = (document.getElementById('course-search') ? document.getElementById('course-search').value.trim() : '');
+          const sort = (document.getElementById('course-sort') ? document.getElementById('course-sort').value : 'popular');
+          let list = COURSES.filter(c => filter === 'all' || c.cat === filter);
+          if (q) list = list.filter(c => (c.title + c.desc + (c.code || '')).indexOf(q) > -1);
+          list = list.slice().sort((a, b) => sort === 'price-asc' ? a.price - b.price : sort === 'price-desc' ? b.price - a.price : sort === 'rating' ? parseFloat(b.rating) - parseFloat(a.rating) : b.price - a.price);
+          const grid = document.getElementById('courses-grid'); if (!grid) return;
+          if (!list.length) { grid.innerHTML = '<div class="empty-state">لا توجد برامج مطابقة — جرّب كلمة بحث مختلفة أو غيّر الفلتر.</div>'; return; }
+          grid.innerHTML = list.map((c, idx) => {
+            let en = false;
+            try { en = typeof isEnrolled === 'function' ? isEnrolled(c.id) : false; } catch (e) { en = false; }
+            const rating = String(c.rating || '').split(' ');
+            return '<article class="course-card" data-course-id="' + acEsc(c.id) + '">'
+              + '<div class="course-plate">'
+              + '<span class="course-code">' + acEsc(c.code || 'EE 000') + ' — PROGRAM</span>'
+              + (c.badge ? '<span class="course-badge">' + acEsc(c.badge) + '</span>' : '')
+              + '<span class="course-plate-num">' + String(idx + 1).padStart(2, '0') + '</span>'
+              + acCoursePlate(c.cat)
+              + '</div>'
+              + '<div class="course-body">'
+              + '<span class="course-cat">' + acEsc(c.catLabel || 'هندسة كهربائية') + '</span>'
+              + '<h3>' + acEsc(c.title) + '</h3>'
+              + '<p class="course-desc">' + acEsc(c.desc) + '</p>'
+              + '<div class="course-meta">' + acEsc(c.meta) + '</div>'
+              + '<div class="course-rating">' + acStars() + '<span>' + acEsc(rating[0]) + (rating[1] ? ' — ' + acEsc(rating.slice(1).join(' ')) : '') + '</span></div>'
+              + '<div class="course-foot">'
+              + '<div class="course-price">' + fmt(c.price) + (c.old ? '<small>' + fmt(c.old) + '</small>' : '') + '</div>'
+              + '<div class="course-actions">'
+              + '<button type="button" onclick="openCourse(\'' + acEsc(c.id) + '\')" class="btn btn-quiet btn-sm">المنهج</button>'
+              + '<button type="button" onclick="acEnroll(\'' + acEsc(c.id) + '\')" class="btn btn-primary btn-sm">' + (en ? 'أكمل' : 'التسجيل') + '</button>'
+              + '</div></div></div></article>';
+          }).join('');
+          if (!keepTab) {
+            const map = { 'all': 0, 'circuits': 1, 'machines': 2, 'power': 3 };
+            document.querySelectorAll('#filter-tabs .tab-btn').forEach((b, i) => {
+              const on = i === (map[filter] || 0);
+              b.classList.toggle('active', on);
+              b.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+          }
+          updateDash();
+        }
+        function filterCourses(f, btn) {
+          document.querySelectorAll('#filter-tabs .tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+          if (btn) { btn.classList.add('active'); btn.setAttribute('aria-selected', 'true'); }
+          state.courseFilter = f;
+          renderCourses(f, true);
+        }
+        /* ---- لوحة تقدم الطالب + الاشتراك السريع (كانت ناقصة وتكسر العرض) ---- */
+        function courseProgressPct() {
+          let total = 0; SYLLABUS.forEach(s => total += s.lessons.length);
+          if (!total) return 0;
+          return Math.round(state.doneLessons.size / total * 100);
+        }
+        function certPillSmall() {
+          try {
+            var s = (typeof certStatus === 'function') ? certStatus() : 'none';
+            if (s === 'approved') return ' <span class="pill pill-approved">شهادة معتمدة</span>';
+            if (s === 'pending') return ' <span class="pill pill-pending">الشهادة قيد المراجعة</span>';
+            if (s === 'rejected') return ' <span class="pill pill-rejected">الطلب مرفوض</span> ';
+            return '';
+          } catch (e) { return ''; }
+        }
+        function certActionBtn() {
+          try {
+            if (!state.user) return '';
+            var s = (typeof certStatus === 'function') ? certStatus() : 'none';
+            if (!state.enrolled) return '';
+            if (s === 'approved') return '<button onclick="go(\'my-certs\')" class="btn btn-quiet btn-sm">عرض شهادتي</button>';
+            if (s === 'pending') return '<button onclick="go(\'my-certs\')" class="btn btn-quiet btn-sm">تتبع المراجعة</button>';
+            return '<button onclick="requestReview()" class="btn btn-brass btn-sm">اطلب مراجعة الشهادة</button>';
+          } catch (e) { return ''; }
+        }
+        function updateDash() {
+          const box = document.getElementById('dash-strip'); if (!box) return;
+          if (!state.user) {
+            box.innerHTML = '<div class="dash-note">'
+              + '<span>سجّل الدخول لحفظ تقدمك وفتح المعاينة المجانية.</span>'
+              + '<button onclick="openAuth()" class="btn btn-primary btn-sm">دخول / حساب جديد</button></div>';
+            return;
+          }
+          var c = null;
+          try { c = (typeof curCourse === 'function') ? curCourse() : (COURSES.filter(function (x) { return x.id === (state.lastCourse || 'circuits'); })[0] || COURSES[0]); } catch (e) { c = null; }
+          if (!c) { box.innerHTML = ''; return; }
+          var pct = 0;
+          try { pct = (typeof computePct === 'function') ? computePct(c.id) : courseProgressPct(); } catch (e) { pct = 0; }
+          var en = false;
+          try { en = (typeof isEnrolled === 'function') ? isEnrolled(c.id) : !!state.enrolled; } catch (e) { en = !!state.enrolled; }
+          var shortName = (state.user.name || 'الطالب').split(' ').slice(0, 2).join(' ');
+          box.innerHTML = '<div class="dash-note">'
+            + '<span>مرحباً <strong>' + acEsc(shortName) + '</strong> — تقدمك في «' + acEsc(c.title) + '»: <strong>' + pct + '%</strong></span>'
+            + '<div class="dash-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + pct + '%"></span></div>'
+            + '<div class="dash-actions">'
+            + (en
+              ? '<button onclick="openCourse(\'' + acEsc(c.id) + '\')" class="btn btn-primary btn-sm">أكمل التعلم</button>' + certPillSmall() + certActionBtn()
+              : '<button onclick="goCheckout()" class="btn btn-brass btn-sm">أتمم الاشتراك</button>')
+            + '<button onclick="go(\'my-certs\')" class="btn btn-quiet btn-sm">شهاداتي</button>'
+            + '</div></div>';
+        }
+        function quickEnroll(id) {
+          const c = COURSES.find(x => x.id === id);
+          if (!state.user) { toast('أنشئ حسابك أولاً ثم أكمل الاشتراك في: ' + c.title); openAuth(); return; }
+          toast('تم اختيار: ' + c.title + ' — أكمل الدفع لتفعيل الكورس.');
+          go('checkout');
+        }
+        /* ============ DETAIL: syllabus + quiz ============ */
+        function openCourse(id) { go(id === 'circuits' ? 'detail' : 'detail'); if (id !== 'circuits') { const c = COURSES.find(x => x.id === id); toast('المنهج المعروض للدورة الشاملة AC/DC — دورة "' + c.title + '" بنفس الجودة.'); } }
+        function typeIcon(t) { return t === 'video' ? 'fa-play' : t === 'pdf' ? 'fa-file-lines' : t === 'quiz' ? 'fa-check-double' : t === 'lab' ? 'fa-flask' : 'fa-diagram-project'; }
+        function acCurrentCourse() {
+          var c = null;
+          try { if (typeof curCourse === 'function') c = curCourse(); } catch (e) { }
+          if (!c) { try { c = COURSES.filter(function (x) { return x.id === (state.lastCourse || 'circuits'); })[0] || COURSES[0]; } catch (e) { c = null; } }
+          return c;
+        }
+        function acSyllabusFor(c) {
+          var sy = [];
+          try { if (typeof syllabusOf === 'function') sy = syllabusOf(c); } catch (e) { sy = []; }
+          if ((!sy || !sy.length) && c && c.syllabus && c.syllabus.length) sy = c.syllabus;
+          if ((!sy || !sy.length) && typeof SYLLABUS !== 'undefined') sy = SYLLABUS;
+          return sy || [];
+        }
+        function academyRenderSyllabus() {
+          const box = document.getElementById('syllabus-box'); if (!box) return;
+          const c = acCurrentCourse();
+          const sy = acSyllabusFor(c);
+          if (!sy.length) {
+            box.innerHTML = '<div class="empty-state">المنهج قيد الإعداد — سيُنشر قريبًا.</div>';
+            return;
+          }
+          const openStates = [];
+          try { box.querySelectorAll('.accordion-item').forEach(function (el) { openStates.push(el.classList.contains('open')); }); } catch (e) { }
+          var en = false;
+          try { en = c && typeof isEnrolled === 'function' ? isEnrolled(c.id) : false; } catch (e) { en = false; }
+          var admin = !!(state && state.isAdmin);
+          box.innerHTML = sy.map(function (s, si) {
+            const rows = (s.lessons || []).map(function (l, li) {
+              if (!admin && l.published === false) return '';
+              const key = l.key || (si + '-' + li);
+              let done = false; try { done = state.doneLessons.has(key); } catch (e) { done = false; }
+              const free = !!l.free;
+              const canPlay = en || free || admin;
+              const action = l.type === 'pdf' ? 'تحميل' : l.type === 'quiz' ? 'ابدأ' : canPlay ? 'تشغيل' : 'اشترك';
+              return '<div class="lesson">'
+                + '<button type="button" class="lesson-check' + (done ? ' is-done' : '') + '" onclick="toggleLesson(\'' + key + '\')" aria-label="' + (done ? 'إلغاء إتمام الدرس' : 'تعليم الدرس كمكتمل') + '" aria-pressed="' + (done ? 'true' : 'false') + '">' + (done ? '<i class="fa-solid fa-check"></i>' : '') + '</button>'
+                + '<span class="lesson-icon"><i class="fa-solid ' + typeIcon(l.type) + '" aria-hidden="true"></i></span>'
+                + '<div class="lesson-main">'
+                + '<span class="lesson-title' + (done ? ' is-done' : '') + '">' + acEsc(l.t) + '</span>'
+                + '<span class="lesson-meta"><span>' + acEsc(l.dur || '') + '</span>' + (free ? '<span class="lesson-free">معاينة مجانية</span>' : '') + (!canPlay ? '<span class="lesson-free">يتطلب اشتراكًا</span>' : '') + '</span>'
+                + '</div>'
+                + '<button type="button" class="lesson-action" onclick="playLesson2(\'' + key + '\',' + si + ',' + li + ')">' + action + '</button>'
+                + '</div>';
+            }).join('');
+            const isOpen = openStates.length ? !!openStates[si] : (si < 2);
+            return '<div class="accordion-item' + (isOpen ? ' open' : '') + '">'
+              + '<button type="button" class="syl-head">'
+              + '<span class="syl-num">' + String(si + 1).padStart(2, '0') + '</span>'
+              + '<span class="syl-title">' + acEsc(s.t) + '<span class="syl-sub">' + acEsc(s.d || '') + '</span></span>'
+              + '<span class="syl-chev" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>'
+              + '</button>'
+              + '<div class="accordion-body"><div>' + rows + '</div></div></div>';
+          }).join('');
+          box.querySelectorAll('.syl-head').forEach(function (btn) {
+            btn.setAttribute('aria-expanded', btn.parentElement.classList.contains('open') ? 'true' : 'false');
+            btn.addEventListener('click', function () {
+              const open = btn.parentElement.classList.toggle('open');
+              btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+          });
+          try { updateProgress(); } catch (e) { }
+        }
+        window.academySyllabusRender = academyRenderSyllabus;
+        window.renderSyllabus = academyRenderSyllabus;
+        function renderSyllabus() { return academyRenderSyllabus(); }
+        function toggleLesson(key) { try { if (!(state.doneLessons instanceof Set)) state.doneLessons = new Set(state.doneLessons || []); } catch (e) { } try { state.doneLessons.has(key) ? state.doneLessons.delete(key) : state.doneLessons.add(key); } catch (e) { } try { renderSyllabus(); } catch (e) { } try { updateDash(); } catch (e) { } try { persistProgressNow(); } catch (e) { } try { if (window.DAA7) DAA7.persist(); } catch (e) { } try { toast(state.doneLessons.has(key) ? 'تم تعليم الدرس كمكتمل.' : 'تم إلغاء إتمام الدرس.'); } catch (e) { } }
+        window.toggleLesson = toggleLesson;
+        function persistProgressNow() {
+          if (!state.user) return;
+          try {
+            var arr = Array.from(state.doneLessons);
+            var pct = (typeof courseProgressPct === 'function') ? courseProgressPct() : 0;
+            var cid = state.lastCourse || state.pendingCourse || 'circuits';
+            var em = (state.user.email || '').toLowerCase();
+            var ex = DB.one('progress', function (x) { return (x.email || '').toLowerCase() === em && x.courseId === cid; });
+            if (ex) DB.update('progress', ex.id, { done: arr, pct: pct, at: Date.now() });
+            else DB.insert('progress', { email: em, courseId: cid, done: arr, pct: pct, at: Date.now() });
+          } catch (e) { }
+        }
+        function loadProgressNow() {
+          if (!state.user) return;
+          try {
+            var em = (state.user.email || '').toLowerCase();
+            var ens = DB.find('enroll', function (e) { return (e.email || '').toLowerCase() === em; });
+            if (ens.length) { state.enrolled = true; state.myEnrollments = ens; var last = ens[ens.length - 1]; state.lastCourse = last.courseId || last.course_id || 'circuits'; }
+            var c = state.lastCourse || state.pendingCourse || 'circuits';
+            var p = DB.one('progress', function (x) { return (x.email || '').toLowerCase() === em && x.courseId === c; });
+            if (!p) p = DB.one('progress', function (x) { return (x.email || '').toLowerCase() === em; });
+            if (p && p.done && p.done.length) { state.doneLessons = new Set(p.done); if (p.courseId) state.lastCourse = p.courseId; }
+          } catch (e) { }
+        }
+        function updateProgress() {
+          try {
+            let total = 0; SYLLABUS.forEach(s => total += s.lessons.length);
+            const pct = total ? Math.round(state.doneLessons.size / total * 100) : 0;
+            var bar = document.getElementById('course-progress'); if (bar) bar.style.width = pct + '%';
+            var txt = document.getElementById('course-progress-txt'); if (txt) txt.textContent = pct + '%';
+          } catch (e) { }
+        }
+        function lessonAction(key, si) {
+          try { si = Number(si); } catch (e) { }
+          var l = null; try { l = SYLLABUS[si].lessons[Number(String(key).split('-')[1])]; } catch (e) { l = null; }
+          if (!l) return;
+          if (!state.doneLessons.has(key)) { try { state.doneLessons.add(key); } catch (e2) { } try { renderSyllabus(); } catch (e3) { } try { updateDash(); } catch (e4) { } try { persistProgressNow(); } catch (e5) { } try { if (window.DAA7) DAA7.persist(); } catch (e6) { } try { toast('تم تعليم الدرس كمكتمل.'); } catch (e7) { } }
+          if (l.type === 'pdf') { toast('جارٍ تجهيز ملف PDF: جداول القوانين والمنهج الكامل (18 صفحة).'); return; }
+          if (l.type === 'quiz') { document.getElementById('quiz-box').scrollIntoView({ behavior: 'smooth', block: 'center' }); toast('هذا اختبار تجريبي بالأسفل — جرّبه الآن!'); return; }
+          playerGate(true);
+        }
+        function renderQuiz() {
+          const box = document.getElementById('quiz-box'); if (!box) return;
+          const letters = ['أ', 'ب', 'ج', 'د'];
+          box.innerHTML = QUIZ.map((q, qi) =>
+            '<div class="quiz-q" id="q-' + qi + '">'
+            + '<h3><span class="quiz-qnum">' + String(qi + 1).padStart(2, '0') + '</span>' + acEsc(q.q) + '</h3>'
+            + '<div class="quiz-opts" role="group" aria-label="خيارات السؤال ' + (qi + 1) + '">' + q.opts.map((o, oi) =>
+              '<button type="button" onclick="pickQuiz(' + qi + ',' + oi + ',this)" class="quiz-opt" aria-pressed="false"><span class="quiz-letter">' + (letters[oi] || (oi + 1)) + '</span><span>' + acEsc(o) + '</span></button>').join('') + '</div>'
+            + '<div class="quiz-why" hidden></div></div>').join('');
+        }
+        function pickQuiz(qi, oi, btn) {
+          state.quizAnswers[qi] = oi;
+          const box = document.getElementById('q-' + qi);
+          box.querySelectorAll('.quiz-opt').forEach(function (b) { b.classList.remove('selected'); b.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('selected');
+          btn.setAttribute('aria-pressed', 'true');
+        }
+        function gradeQuiz() {
+          let score = 0;
+          QUIZ.forEach((q, qi) => {
+            const box = document.getElementById('q-' + qi);
+            const btns = box.querySelectorAll('.quiz-opt');
+            btns.forEach((b, oi) => {
+              b.classList.remove('correct', 'wrong');
+              if (oi === q.a) b.classList.add('correct');
+              else if (state.quizAnswers[qi] === oi) b.classList.add('wrong');
+            });
+            const why = box.querySelector('.quiz-why');
+            if (why) { why.hidden = false; why.textContent = 'الشرح: ' + q.why; }
+            if (state.quizAnswers[qi] === q.a) score++;
+          });
+          const el = document.getElementById('quiz-score');
+          const verdict = score === QUIZ.length ? 'إجابات صحيحة بالكامل — جاهز للقسم التالي.' : score >= 2 ? 'نتيجة جيدة — راجع شرح الأسئلة المتبقية.' : 'راجع القسم الثاني ثم أعد المحاولة.';
+          if (el) {
+            el.textContent = 'النتيجة: ' + score + ' من ' + QUIZ.length + ' — ' + verdict;
+            el.className = 'quiz-summary ' + (score >= 2 ? 'is-pass' : 'is-fail');
+          }
+          toast(score === QUIZ.length ? 'أداء كامل: جميع الإجابات صحيحة.' : 'تم التصحيح — اقرأ الشرح أسفل كل سؤال.');
+        }
+        function resetQuiz() { state.quizAnswers = {}; renderQuiz(); var el = document.getElementById('quiz-score'); if (el) { el.textContent = ''; el.className = 'quiz-summary'; } }
+        /* ============ PLAYER ============ */
+        function playerGate(fromLesson) {
+          if (!state.user) { toast('سجّل الدخول أولاً لمشاهدة المعاينة المجانية.'); openAuth(); return; }
+          var pl = document.getElementById('player-lock'); if (pl) pl.style.display = 'none';
+          const open = document.getElementById('player-open'); if (open) open.style.display = 'flex';
+          let p = 0; const bar = document.getElementById('player-progress');
+          const iv = setInterval(() => { p += 4; if (p >= 100) { p = 100; clearInterval(iv); toast('انتهت المعاينة — اشترك لفتح الدرس كاملاً.'); } if (bar) bar.style.width = p + '%'; }, 200);
+          toast('تشغيل المعاينة المجانية: مقدمة الدورة (45 دقيقة).');
+        }
+        function goCheckout() { if (!state.user) { toast('أنشئ حسابك أولاً لإتمام الاشتراك.'); openAuth(); return; } go('checkout'); }
+        /* ============ CURRENCY ============ */
+        function setCurrency(cur) {
+          state.currency = cur;
+          document.getElementById('currency-top').value = cur;
+          document.querySelectorAll('.cur-btn').forEach(b => { b.classList.toggle('bg-white/10', b.dataset.cur === cur); });
+          refreshPrices(); toast('تم التحويل إلى ' + (cur === 'EGP' ? 'الجنيه المصري' : cur === 'USD' ? 'الدولار الأمريكي' : 'الريال السعودي'));
+        }
+        function refreshPrices() {
+          document.querySelectorAll('.price-val').forEach(el => {
+            const egp = +(el.dataset.egp || 2400);
+            el.textContent = state.currency === 'EGP' ? Number(egp).toLocaleString('ar-EG') + ' ج.م' : state.currency === 'USD' ? '$' + (egp * 0.0205).toFixed(0) : (egp * 0.077).toFixed(0) + ' ر.س';
+          });
+          document.querySelectorAll('.price-old').forEach(el => {
+            const egp = +(el.dataset.egp || 4000);
+            const txt = state.currency === 'EGP' ? Number(egp).toLocaleString('ar-EG') + ' ج.م' : state.currency === 'USD' ? '$' + (egp * 0.0205).toFixed(0) : (egp * 0.077).toFixed(0) + ' ر.س';
+            el.textContent = (el.textContent.trim().charAt(0) === '-' ? '- ' : '') + txt;
+          });
+          renderCourses(state.courseFilter, true);
+        }
+        /* ============ AUTH ============ */
+        function openAuth(role) {
+          document.getElementById('auth-modal').classList.remove('hidden');
+          if (role) setRole(role);
+        }
+        function setRole(r) {
+          state.authRole = r;
+          const rs = document.getElementById('role-student'), ra = document.getElementById('role-admin');
+          if (rs) rs.classList.toggle('active', r === 'student');
+          if (ra) ra.classList.toggle('active', r === 'admin');
+          const ap = document.getElementById('admin-pass-row'); if (ap) ap.classList.toggle('hidden', r !== 'admin');
+          const sf = document.getElementById('student-fields'); if (sf) sf.classList.toggle('hidden', r !== 'student');
+          const t = document.getElementById('auth-title'), s = document.getElementById('auth-sub');
+          if (t) t.textContent = r === 'admin' ? 'دخول لوحة الدكتور' : 'أنشئ حسابك الطلابي';
+          if (s) s.textContent = r === 'admin' ? 'مراجعة الشهادات وإدارة البرامج — للدكتور عبدالله فقط' : 'سجّل مرة واحدة، وتابع تقدمك وشهاداتك من أي جهاز';
+          const btn = document.getElementById('auth-submit-btn'); if (btn) btn.textContent = r === 'admin' ? 'دخول لوحة الأدمن' : 'إنشاء الحساب والدخول';
+        }
+        function closeAuth() { document.getElementById('auth-modal').classList.add('hidden'); }
+        function submitAuth() {
+          if (state.authRole === 'admin') {
+            const p = document.getElementById('auth-admin-pass').value;
+            if (p === ADMIN_PASSWORD) {
+              state.user = { name: 'د. عبدالله', email: 'admin@academy' };
+              state.isAdmin = true;
+              saveUserRecord({ name: state.user.name, email: state.user.email, role: 'admin', joined: Date.now() });
+              refreshAuthUI(); closeAuth(); updateDash();
+              toast('مرحباً دكتور عبدالله');
+              go('admin');
+            } else {
+              toast('كلمة المرور غير صحيحة');
+            }
+            return;
+          }
+          const n = document.getElementById('auth-name').value.trim();
+          const e = document.getElementById('auth-email').value.trim();
+          const p = document.getElementById('auth-pass').value;
+          if (n.length < 3) { toast('يرجى إدخال الاسم الكامل (3 أحرف على الأقل).'); return; }
+          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { toast('يرجى إدخال بريد إلكتروني صحيح.'); return; }
+          if (p.length < 8) { toast('كلمة المرور يجب أن تكون 8 أحرف على الأقل.'); return; }
+          state.user = { name: n, email: e }; state.isAdmin = false;
+          saveUserRecord({ name: n, email: e, role: 'student', joined: Date.now() });
+          refreshAuthUI();
+          closeAuth();
+          alert('تم إنشاء حسابك بنجاح يا ' + n + '!\nتم إرسال رابط التحقق إلى: ' + e + '\nيرجى الضغط على الرابط لتفعيل حسابك والبدء في التعلم.');
+          toast('تم إنشاء الحساب وتفعيل البريد — أهلاً بك يا ' + n + '!');
+          updateDash();
+        }
+        function quizPct() {
+          try {
+            var total = QUIZ.length; if (!total) return 0;
+            var score = 0;
+            for (var i = 0; i < total; i++) { if (state.quizAnswers[i] === QUIZ[i].a) score++; }
+            return Math.round(score / total * 100);
+          } catch (e) { return 0; }
+        }
+        function logoutPage() {
+          state.user = null; state.isAdmin = false; state.enrolled = false; state.certName = '';
+          try { refreshAuthUI(); } catch (e) { }
+          try { updateDash(); } catch (e) { }
+          try { go('home'); } catch (e) { }
+          toast('تم تسجيل الخروج بنجاح');
+        }
+        function refreshAuthUI() {
+          var area = document.getElementById('auth-area');
+          if (area) {
+            if (state.user) {
+              var short = state.user.name.split(' ').slice(0, 2).join(' ');
+              var first = (state.user.name || 'ط').trim().charAt(0);
+              area.innerHTML = '<button type="button" class="user-chip" onclick="go(\'mycourses\')" title="مساحتي التعليمية">'
+                + '<span class="avatar" aria-hidden="true">' + acEsc(first) + '</span>'
+                + '<span class="user-chip-name">' + acEsc(short) + '<small>مساحتي التعليمية</small></span></button>'
+                + '<button type="button" onclick="go(\'my-certs\')" class="btn btn-quiet btn-sm">شهاداتي</button>'
+                + '<button type="button" onclick="logoutPage()" class="btn-danger">خروج</button>';
+            } else {
+              area.innerHTML = '<button type="button" onclick="openAuth()" class="login-btn">دخول / حساب جديد</button>';
+            }
+          }
+          var b = document.getElementById('auth-btn');
+          if (b) {
+            if (state.user) {
+              var s2 = state.user.name.split(' ').slice(0, 2).join(' ');
+              b.textContent = 'أهلاً، ' + s2;
+              b.setAttribute('onclick', 'go(\'mycourses\')');
+              b.title = 'مساحتي التعليمية: ' + state.user.name;
+            } else {
+              b.textContent = 'دخول / حساب جديد';
+              b.setAttribute('onclick', 'openAuth()');
+              b.title = '';
+            }
+          }
+          var mm = document.getElementById('mobile-auth-btn');
+          if (mm) {
+            if (state.user) {
+              mm.textContent = 'مساحتي التعليمية — ' + state.user.name.split(' ').slice(0, 2).join(' ');
+              mm.setAttribute('onclick', 'go(\'mycourses\')');
+            } else {
+              mm.textContent = 'دخول / حساب جديد';
+              mm.setAttribute('onclick', 'openAuth()');
+            }
+          }
+        }
+        function googleAuth() {
+          const n = document.getElementById('auth-name').value.trim() || 'طالب جوجل الجديد';
+          state.user = { name: n, email: 'student@gmail.com' };
+          refreshAuthUI();
+          closeAuth();
+          alert('تم ربط حساب جوجل بنجاح!\nمرحباً ' + n + ' — تم إنشاء حسابك وتوثيق بريدك تلقائياً عبر Google.');
+          toast('تم التسجيل السريع عبر Google بنجاح!');
+          updateDash();
+        }
+        /* ============ PAYMENT ============ */
+        function setPayMethod(m, btn) {
+          state.payMethod = m;
+          document.querySelectorAll('.pay-tab').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+          if (btn) { btn.classList.add('active'); btn.setAttribute('aria-selected', 'true'); }
+          ['card', 'paypal', 'local'].forEach(k => { var p = document.getElementById('pay-' + k); if (p) p.classList.toggle('hidden', k !== m); });
+        }
+        function pickLocal(btn) {
+          state.localChoice = btn.dataset.l;
+          document.querySelectorAll('.local-opt').forEach(function (b) { b.classList.remove('is-selected'); b.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('is-selected');
+          btn.setAttribute('aria-pressed', 'true');
+        }
+        function maskCard(el) { let v = el.value.replace(/[^0-9]/g, '').slice(0, 16); el.value = v.replace(/(.{4})/g, '$1 ').trim(); }
+        function maskExp(el) { let v = el.value.replace(/[^0-9]/g, '').slice(0, 4); el.value = v.length > 2 ? v.slice(0, 2) + '/' + v.slice(2) : v; }
+        function completePayment() {
+          const btn = document.getElementById('pay-btn');
+          if (state.payMethod === 'card') {
+            const n = document.getElementById('cc-name').value.trim();
+            const num = document.getElementById('cc-num').value.replace(/\s/g, '');
+            const exp = document.getElementById('cc-exp').value;
+            const cvv = document.getElementById('cc-cvv').value;
+            if (n.length < 3) { toast('أدخل اسم حامل البطاقة.'); return; }
+            if (num.length !== 16) { toast('رقم البطاقة يجب أن يكون 16 رقماً.'); return; }
+            if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)) { toast('تاريخ الانتهاء بصيغة MM/YY.'); return; }
+            if (cvv.length < 3) { toast('أدخل رمز CVV (3-4 أرقام).'); return; }
+          } else if (state.payMethod === 'paypal') {
+            const e = document.getElementById('pp-email').value.trim();
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { toast('أدخل بريد PayPal صحيحاً.'); return; }
+          } else {
+            const ph = document.getElementById('local-phone').value.trim();
+            if (!/^01[0-9]{9}$/.test(ph)) { toast('أدخل رقم موبايل مصري صحيح (11 رقماً يبدأ بـ 01).'); return; }
+          }
+          btn.textContent = 'جارٍ معالجة الدفع الآمن...'; btn.disabled = true;
+          const payCid = state.lastCourse || state.pendingCourse || 'circuits';
+          const payEm = (state.user && state.user.email ? state.user.email : '').toLowerCase();
+          setTimeout(() => {
+            btn.textContent = 'إتمام الدفع وتفعيل الكورس'; btn.disabled = false;
+            try {
+              if (payEm && !DB.one('enroll', function (e) { return (e.email || '').toLowerCase() === payEm && (e.courseId === payCid || e.course_id === payCid); })) {
+                DB.insert('enroll', { email: payEm, courseId: payCid, course_id: payCid, at: Date.now(), via: (state.payMethod || 'checkout') });
+              }
+              if (payEm && !DB.one('progress', function (x) { return (x.email || '').toLowerCase() === payEm && x.courseId === payCid; })) {
+                DB.insert('progress', { email: payEm, courseId: payCid, done: [], pct: 0, at: Date.now() });
+              }
+            } catch (e) { }
+            state.enrolled = true; state.pendingCourse = null; state.lastCourse = payCid; updateDash();
+            document.getElementById('success-modal').classList.remove('hidden');
+            const bar = document.getElementById('cert-bar'); bar.style.transition = 'none'; bar.style.width = '0%';
+            setTimeout(() => { bar.style.transition = 'width 2.2s ease'; bar.style.width = '100%'; }, 100);
+            setTimeout(() => {
+              document.getElementById('success-modal').classList.add('hidden');
+              if (certStatus() !== 'approved') { go('my-certs'); toast('الشهادة مقفلة: بانتظار اعتماد الدكتور بعد مراجعة طلبك.'); return; }
+              const name = state.user ? state.user.name : (document.getElementById('cc-name').value.trim() || 'الطالب المتميز');
+              document.getElementById('cert-name').textContent = name;
+              document.getElementById('cert-code').textContent = 'رقم التوثيق: ABD-2026-' + Math.floor(100000 + Math.random() * 899999);
+              go('cert'); toast('مبروك ' + name + '! تم إصدار شهادتك المعتمدة.');
+            }, 2600);
+          }, 1600);
+        }
+        /* ============ PART1: ADMIN LINK + AUTH FIX ============ */
+        function ensureAdminLink() {
+          if (document.getElementById('admin-link')) return;
+          var nav = document.querySelector('header nav'); if (!nav) return;
+          var d = document.createElement('div'); d.innerHTML = '<button id="admin-link">A</button>';
+          var link = d.firstChild;
+          link.setAttribute('data-nav', 'admin');
+          link.setAttribute('onclick', "go('admin')");
+          link.className = 'nav-link px-5 py-2 rounded-full hover:bg-white transition hidden';
+          link.style.color = '#B45309'; link.textContent = 'الأدمن';
+          var about = nav.querySelector('[data-nav="about"]');
+          if (about) nav.insertBefore(link, about); else nav.appendChild(link);
+        }
+        function fixAuthModal() {
+          var rs = document.getElementById('role-student');
+          var ra = document.getElementById('role-admin');
+          if (rs) rs.textContent = 'طالب';
+          if (ra) ra.textContent = 'الدكتور';
+          var t = document.querySelector('#auth-modal h2');
+          if (t && !t.id) t.id = 'auth-title';
+          var box = document.querySelector('#auth-modal .bg-white');
+          if (box && !document.getElementById('auth-sub')) {
+            var s = document.createElement('p');
+            s.id = 'auth-sub'; s.className = 'text-sm text-slate-500 font-bold'; s.textContent = 'دخول الدكتور - لوحة التحكم والمراجعة';
+            var h = box.querySelector('h2'); if (h && h.parentNode) h.parentNode.appendChild(s);
+          }
+          var btn = document.querySelector('#auth-modal button.btn-gold');
+          if (btn && !document.getElementById('auth-submit-btn')) btn.id = 'auth-submit-btn';
+          try { setRole(state.authRole || 'student'); } catch (e) { }
+        }
+        /* ============ PART2: COURSE STORE ============ */
+        function allCoursesAdmin() {
+          try {
+            var base = (typeof COURSES !== 'undefined') ? COURSES.slice() : [];
+            var ov = {};
+            try { ov = JSON.parse(localStorage.getItem('daa_course_overrides_v1') || '{}'); } catch (e) { ov = {}; }
+            base = base.map(function (c) { return ov[c.id] ? Object.assign({}, c, ov[c.id]) : c; });
+            var extra = [];
+            try { extra = JSON.parse(localStorage.getItem('daa_courses_v1') || '[]'); } catch (e) { extra = []; }
+            return base.concat(extra);
+          } catch (e) { return (typeof COURSES !== 'undefined') ? COURSES : []; }
+        }
+        function pillFor(s) {
+          if (s === 'approved') return '<span class="pill pill-approved">معتمدة</span>';
+          if (s === 'rejected') return '<span class="pill pill-rejected">مرفوضة</span>';
+          return '<span class="pill pill-pending">قيد المراجعة</span>';
+        }
+        /* ============ PART3: ADMIN TABS ============ */
+        function renderAdminContent() {
+          var box = document.getElementById('admin-content'); if (!box) return;
+          var tab = state.adminTab || 'requests';
+          var tabs = document.querySelectorAll('#admin-tabs .tab-btn');
+          for (var i = 0; i < tabs.length; i++) { tabs[i].classList.remove('active'); }
+          if (tabs.length) {
+            var map = { requests: 0, courses: 1, students: 2, add: 3 };
+            if (tabs[map[tab]]) tabs[map[tab]].classList.add('active');
+          }
+          if (tab === 'requests') renderReqTab(box);
+          else if (tab === 'courses') renderCourseAdminTab(box);
+          else if (tab === 'students') renderStudentsTab(box);
+          else renderAddTab(box);
+        }
+        function adminTab(t) { state.adminTab = t; renderAdminContent(); }
+        /* ============ PART4: REQUESTS ============ */
+        function renderReqTab(box) {
+          var pend = certRequests.filter(function (r) { return r.status === 'pending'; }).length;
+          var rc = document.getElementById('req-count'); if (rc) rc.textContent = pend ? '(' + pend + ')' : '';
+          var nbox = document.getElementById('admin-notif');
+          if (nbox) {
+            nbox.innerHTML = pend
+              ? '<div class="admin-note"><span class="admin-note-dot" aria-hidden="true"></span><span><b>' + pend + '</b> طلب شهادة بانتظار مراجعتك.</span></div>'
+              : '<div class="admin-note is-quiet"><span class="admin-note-dot" aria-hidden="true"></span><span>لا توجد طلبات معلقة. سجل الطلبات محدّث.</span></div>';
+          }
+          if (!certRequests.length) {
+            box.innerHTML = '<div class="admin-empty">'
+              + '<p class="ac-eyebrow">Certificate Requests</p>'
+              + '<h2>لا توجد طلبات شهادات بعد.</h2>'
+              + '<p>عندما يكمل الطالب متطلبات البرنامج ويطلب المراجعة، سيظهر طلبه هنا مع تقدمه ودرجته في الاختبار.</p>'
+              + '<button type="button" onclick="go(\'courses\')" class="btn btn-outline">استعراض البرامج</button>'
+              + '</div>';
+            return;
+          }
+          var h = '<div class="admin-panel"><div class="admin-panel-head"><div><h2>طلبات الشهادات</h2><p>راجع تقدم الطالب ودرجته قبل اعتماد الشهادة أو رفض الطلب.</p></div><span class="pill pill-locked">' + certRequests.length + ' طلب</span></div>'
+            + '<div class="table-scroll"><table class="admin-table"><thead><tr><th>الحالة</th><th>الطالب</th><th>البريد الإلكتروني</th><th>التقدم</th><th>الاختبار</th><th>تاريخ الطلب</th><th>الإجراء</th></tr></thead><tbody>';
+          certRequests.forEach(function (r, idx) {
+            h += '<tr><td>' + pillFor(r.status) + '</td>'
+              + '<td class="cell-strong">' + acEsc(r.name) + '</td>'
+              + '<td class="cell-ltr" dir="ltr">' + acEsc(r.email) + '</td>'
+              + '<td class="cell-num">' + (Number(r.progress) || 0) + '%</td>'
+              + '<td class="cell-num">' + (Number(r.quizScore) || 0) + '%</td>'
+              + '<td class="cell-date">' + new Date(r.date).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }) + '</td>'
+              + '<td class="cell-actions">'
+              + (r.status === 'pending'
+                ? '<button type="button" onclick="reviewCert(' + idx + ',true)" class="btn btn-sm btn-primary">اعتماد</button>'
+                + '<button type="button" onclick="reviewCert(' + idx + ',false)" class="btn btn-sm btn-danger">رفض</button>'
+                : '<span class="cell-muted">تمت المراجعة</span>')
+              + '</td></tr>';
+          });
+          h += '</tbody></table></div></div>';
+          box.innerHTML = h;
+        }
+        function reviewCert(idx, ok) {
+          if (!state.isAdmin) return;
+          var r = certRequests[idx]; if (!r) return;
+          r.status = ok ? 'approved' : 'rejected';
+          saveRequests(); renderAdminContent(); updateDash();
+          toast(ok ? 'تم الاعتماد وفتحت الشهادة للطالب' : 'تم رفض الطلب');
+        }
+        /* ============ PART5: COURSES+STUDENTS ============ */
+        function renderCourseAdminTab(box) {
+          var list = allCoursesAdmin();
+          var h = '<div class="admin-panel"><div class="admin-panel-head"><div><h2>إدارة البرامج</h2><p>حدّث العنوان أو الوصف أو الأسعار. تظهر التعديلات في الكتالوج وصفحة البرنامج مباشرة.</p></div>'
+            + '<button type="button" onclick="adminTab(\'add\')" class="btn btn-sm btn-primary">برنامج جديد</button></div>'
+            + '<div class="table-scroll"><table class="admin-table"><thead><tr><th>البرنامج</th><th>الرمز</th><th>السعر الحالي</th><th>السعر قبل الخصم</th><th>الإجراءات</th></tr></thead><tbody>';
+          list.forEach(function (c) {
+            h += '<tr><td class="cell-strong">' + acEsc(c.title) + '</td>'
+              + '<td class="cell-num" dir="ltr">' + acEsc(c.code || '—') + '</td>'
+              + '<td class="cell-num">' + fmt(c.price) + '</td>'
+              + '<td class="cell-num cell-muted">' + (c.old ? fmt(c.old) : '—') + '</td>'
+              + '<td class="cell-actions"><button type="button" onclick="editCourse(\'' + acEsc(c.id) + '\')" class="btn btn-sm btn-quiet">تعديل</button>'
+              + '<button type="button" onclick="delCourse(\'' + acEsc(c.id) + '\')" class="btn btn-sm btn-danger">حذف</button></td></tr>';
+          });
+          h += '</tbody></table></div></div>';
+          box.innerHTML = h;
+        }
+        function editCourse(id) {
+          var c = allCoursesAdmin().find(function (x) { return x.id === id; }); if (!c) return;
+          state.editingCourse = id; state.adminTab = 'add'; renderAdminContent();
+          setTimeout(function () {
+            var t = document.getElementById('nc-title'); if (t) t.value = c.title;
+            var d = document.getElementById('nc-desc'); if (d) d.value = c.desc || '';
+            var p = document.getElementById('nc-price'); if (p) p.value = c.price;
+            var o = document.getElementById('nc-old'); if (o) o.value = c.old || '';
+            var m = document.getElementById('nc-meta'); if (m) m.value = c.meta || '';
+            var code = document.getElementById('nc-code'); if (code) code.value = c.code || '';
+            var cat = document.getElementById('nc-cat'); if (cat) cat.value = c.cat || 'circuits';
+          }, 50);
+        }
+        function delCourse(id) {
+          if (!confirm('هل تريد حذف هذا البرنامج نهائيًا؟ لا يمكن التراجع.')) return;
+          try {
+            var ov = JSON.parse(localStorage.getItem('daa_course_overrides_v1') || '{}'); delete ov[id];
+            localStorage.setItem('daa_course_overrides_v1', JSON.stringify(ov));
+            var extra = JSON.parse(localStorage.getItem('daa_courses_v1') || '[]').filter(function (c) { return c.id !== id; });
+            localStorage.setItem('daa_courses_v1', JSON.stringify(extra));
+          } catch (e) { }
+          renderCourses(state.courseFilter, true); renderAdminContent();
+          toast('تم حذف البرنامج من الكتالوج.');
+        }
+        function renderStudentsTab(box) {
+          var users = [];
+          try { users = JSON.parse(localStorage.getItem('daa_users_v1') || '[]').filter(function (u) { return u.role !== 'admin'; }); } catch (e) { users = []; }
+          if (!users.length) {
+            box.innerHTML = '<div class="admin-empty"><p class="ac-eyebrow">Students</p><h2>لا يوجد طلاب مسجلون بعد.</h2><p>سيظهر هنا كل حساب أنشأه طالب، مع حالة طلب الشهادة وتاريخ الانضمام.</p></div>';
+            return;
+          }
+          var h = '<div class="admin-panel"><div class="admin-panel-head"><div><h2>الطلاب المسجلون</h2><p>' + users.length + ' حسابًا في قاعدة البيانات المحلية.</p></div><span class="pill pill-locked">' + users.length + ' طالب</span></div><div class="admin-people">';
+          users.forEach(function (u) {
+            var req = certRequests.find(function (r) { return r.email === u.email; });
+            var initials = (u.name || 'ط').trim().charAt(0);
+            h += '<article class="admin-person">'
+              + '<span class="admin-person-avatar" aria-hidden="true">' + acEsc(initials) + '</span>'
+              + '<div class="admin-person-main"><b>' + acEsc(u.name) + '</b><span dir="ltr">' + acEsc(u.email) + '</span></div>'
+              + '<div class="admin-person-side"><span class="pill ' + (req ? (req.status === 'approved' ? 'pill-approved' : req.status === 'rejected' ? 'pill-rejected' : 'pill-pending') : 'pill-locked') + '">' + (req ? (req.status === 'approved' ? 'شهادة معتمدة' : req.status === 'rejected' ? 'طلب مرفوض' : 'قيد المراجعة') : 'لا يوجد طلب') + '</span>'
+              + (u.joined ? '<span class="admin-person-date">' + new Date(u.joined).toLocaleDateString('ar-EG', { dateStyle: 'medium' }) + '</span>' : '') + '</div></article>';
+          });
+          h += '</div></div>';
+          box.innerHTML = h;
+        }
+        /* ============ PART6: ADD+SAVE ============ */
+        function renderAddTab(box) {
+          var editing = !!state.editingCourse;
+          box.innerHTML = '<div class="admin-panel admin-form-panel">'
+            + '<div class="admin-panel-head"><div><h2>' + (editing ? 'تعديل بيانات البرنامج' : 'إضافة برنامج جديد') + '</h2>'
+            + '<p>' + (editing ? 'ستُحدَّث بيانات البرنامج في الكتالوج فور الحفظ.' : 'أدخل البيانات الأساسية. يمكنك إضافة المنهج والدروس من لوحة الاستوديو لاحقًا.') + '</p></div>'
+            + (editing ? '<button type="button" onclick="cancelEditCourse()" class="btn btn-sm btn-quiet">إلغاء التعديل</button>' : '')
+            + '</div>'
+            + '<form class="admin-form" onsubmit="event.preventDefault();saveCourseAdmin()">'
+            + '<div class="form-row"><label for="nc-title">عنوان البرنامج</label><input id="nc-title" class="input-admin" placeholder="مثال: أساسيات الإلكترونيات الصناعية"></div>'
+            + '<div class="form-row"><label for="nc-desc">وصف مختصر</label><textarea id="nc-desc" class="input-admin" rows="3" placeholder="اكتب وصفًا من سطرين يوضح مخرجات البرنامج."></textarea></div>'
+            + '<div class="admin-form-grid">'
+            + '<div class="form-row"><label for="nc-code">رمز البرنامج</label><input id="nc-code" class="input-admin" dir="ltr" placeholder="EE 420"></div>'
+            + '<div class="form-row"><label for="nc-cat">المسار</label><select id="nc-cat" class="input-admin"><option value="circuits">الدوائر والتحكم</option><option value="machines">الآلات والمحاكاة</option><option value="power">القوى والطاقة</option></select></div>'
+            + '<div class="form-row"><label for="nc-price">السعر الحالي (ج.م)</label><input id="nc-price" type="number" min="0" class="input-admin" dir="ltr" placeholder="2400"></div>'
+            + '<div class="form-row"><label for="nc-old">السعر قبل الخصم (ج.م)</label><input id="nc-old" type="number" min="0" class="input-admin" dir="ltr" placeholder="4000"></div>'
+            + '</div>'
+            + '<div class="form-row"><label for="nc-meta">بيانات سريعة</label><input id="nc-meta" class="input-admin" placeholder="32 محاضرة • 24 ساعة • 19,350 طالب"></div>'
+            + '<div class="admin-form-actions"><button type="submit" class="btn btn-primary">' + (editing ? 'حفظ التعديلات' : 'إضافة البرنامج') + '</button>'
+            + '<button type="button" onclick="cancelEditCourse()" class="btn btn-quiet">إلغاء</button></div>'
+            + '</form></div>';
+        }
+        function cancelEditCourse() { state.editingCourse = null; state.adminTab = 'courses'; renderAdminContent(); }
+        function saveCourseAdmin() {
+          var t = document.getElementById('nc-title').value.trim();
+          var d = document.getElementById('nc-desc').value.trim();
+          var p = parseInt(document.getElementById('nc-price').value, 10);
+          var o = parseInt(document.getElementById('nc-old').value, 10) || 0;
+          var m = document.getElementById('nc-meta').value.trim() || (p ? fmt(p) : '');
+          var code = (document.getElementById('nc-code') ? document.getElementById('nc-code').value.trim() : '') || 'EE 000';
+          var cat = document.getElementById('nc-cat') ? document.getElementById('nc-cat').value : 'circuits';
+          var catLabels = { circuits: 'دوائر وتحكم', machines: 'آلات ومحاكاة', power: 'قوى وطاقة' };
+          if (!t || !p) { toast('أدخل عنوان البرنامج والسعر أولاً.'); return; }
+          if (o && o <= p) { toast('السعر قبل الخصم يجب أن يكون أعلى من السعر الحالي.'); return; }
+          if (state.editingCourse) {
+            var id = state.editingCourse;
+            var isBase = COURSES.some(function (c) { return c.id === id; });
+            var patch = { title: t, desc: d, price: p, old: o, meta: m, code: code, cat: cat, catLabel: catLabels[cat] || 'هندسة كهربائية' };
+            if (isBase) {
+              var ov = {}; try { ov = JSON.parse(localStorage.getItem('daa_course_overrides_v1') || '{}'); } catch (e) { }
+              ov[id] = patch;
+              try { localStorage.setItem('daa_course_overrides_v1', JSON.stringify(ov)); } catch (e) { }
+              var base = null; for (var bi = 0; bi < COURSES.length; bi++) { if (COURSES[bi].id === id) base = COURSES[bi]; }
+              if (base) Object.assign(base, patch);
+            } else {
+              var extra = []; try { extra = JSON.parse(localStorage.getItem('daa_courses_v1') || '[]'); } catch (e) { }
+              for (var i = 0; i < extra.length; i++) { if (extra[i].id === id) Object.assign(extra[i], patch); }
+              try { localStorage.setItem('daa_courses_v1', JSON.stringify(extra)); } catch (e) { }
+              for (var ci = 0; ci < COURSES.length; ci++) { if (COURSES[ci].id === id) Object.assign(COURSES[ci], patch); }
+            }
+            state.editingCourse = null;
+            toast('تم حفظ تعديلات البرنامج.');
+          } else {
+            var list = []; try { list = JSON.parse(localStorage.getItem('daa_courses_v1') || '[]'); } catch (e) { }
+            var item = { id: 'c' + Date.now(), code: code, cat: cat, catLabel: catLabels[cat] || 'هندسة كهربائية', badge: 'جديد', title: t, desc: d, meta: m, rating: '5.0 (0)', price: p, old: o, icon: 'EE' };
+            list.push(item);
+            COURSES.push(item);
+            try { localStorage.setItem('daa_courses_v1', JSON.stringify(list)); } catch (e) { }
+            toast('تمت إضافة البرنامج إلى الكتالوج.');
+          }
+          state.adminTab = 'courses'; renderCourses('all', true); renderAdminContent();
+        }
+        /* ============ PART7: REVIEW+CERTS ============ */
+        function requestReview() {
+          if (!state.user) { openAuth(); return; }
+          var old = null;
+          for (var i = 0; i < certRequests.length; i++) { if (certRequests[i].email === state.user.email) old = certRequests[i]; }
+          if (old && old.status === 'pending') { toast('Pending'); return; }
+          if (old && old.status === 'approved') { toast('Approved'); go('my-certs'); return; }
+          var pct = (typeof courseProgressPct === 'function') ? courseProgressPct() : 0;
+          var qp = (typeof quizPct === 'function') ? quizPct() : 0;
+          var arr = [];
+          for (var j = 0; j < certRequests.length; j++) { if (certRequests[j].email !== state.user.email) arr.push(certRequests[j]); }
+          certRequests = arr;
+          certRequests.unshift({ name: state.user.name, email: state.user.email, progress: pct, quizScore: qp, status: 'pending', date: Date.now() });
+          saveRequests(); updateDash(); renderMyCerts();
+          toast('تم إرسال طلبك للدكتور للمراجعة');
+        }
+        function renderMyCerts() {
+          var box = document.getElementById('my-certs-content'); if (!box) return;
+          if (!state.user) {
+            box.innerHTML = '<div class="status-panel">'
+              + '<p class="ac-eyebrow">Verified Credentials</p>'
+              + '<h2>سجّل الدخول لعرض شهاداتك.</h2>'
+              + '<p>تُحفظ طلبات الشهادات ونتائج الاختبارات في حسابك، ويمكنك متابعة حالة المراجعة من هنا.</p>'
+              + '<div class="status-actions"><button type="button" onclick="openAuth()" class="btn btn-primary">دخول / إنشاء حساب</button><button type="button" onclick="go(\'courses\')" class="btn btn-quiet">استعراض البرامج</button></div>'
+              + '</div>';
+            return;
+          }
+          var r = null;
+          for (var i = 0; i < certRequests.length; i++) { if (certRequests[i].email === state.user.email) r = certRequests[i]; }
+          var pct = 0, qp = 0;
+          try { pct = (typeof courseProgressPct === 'function') ? courseProgressPct() : 0; } catch (e) { }
+          try { qp = (typeof quizPct === 'function') ? quizPct() : 0; } catch (e) { }
+          if (!r) {
+            box.innerHTML = '<div class="status-grid">'
+              + '<div class="status-panel"><p class="ac-eyebrow">Certificate Review</p><h2>لم تُرسل طلب مراجعة بعد.</h2>'
+              + '<p>أكمل دروس البرنامج ثم أرسل طلبك. يراجع الدكتور التقدم ونتيجة الاختبار قبل اعتماد الشهادة.</p>'
+              + '<div class="status-actions"><button type="button" onclick="requestReview()" class="btn btn-primary">إرسال طلب المراجعة</button><button type="button" onclick="go(\'courses\')" class="btn btn-quiet">العودة إلى البرامج</button></div></div>'
+              + '<aside class="status-aside"><h3>متطلبات الطلب</h3><dl>'
+              + '<div><dt>تقدمك الحالي</dt><dd>' + pct + '%</dd></div>'
+              + '<div><dt>نتيجة الاختبار التجريبي</dt><dd>' + qp + '%</dd></div>'
+              + '<div><dt>حالة الطلب</dt><dd>لم يُرسل</dd></div>'
+              + '</dl><p>يمكنك إرسال الطلب في أي وقت، لكن الاعتماد يعتمد على استكمال المتطلبات.</p></aside>'
+              + '</div>';
+            return;
+          }
+          var dateTxt = r.date ? new Date(r.date).toLocaleDateString('ar-EG', { dateStyle: 'long' }) : '';
+          if (r.status === 'pending') {
+            box.innerHTML = '<div class="status-grid">'
+              + '<div class="status-panel"><p class="ac-eyebrow">Under Review</p><h2>طلبك قيد المراجعة.</h2>'
+              + '<p>استلم الدكتور طلبك' + (dateTxt ? ' بتاريخ ' + dateTxt : '') + '. ستظهر النتيجة هنا بعد الاعتماد، ويمكنك متابعة تقدمك في البرنامج أثناء الانتظار.</p>'
+              + '<div class="status-actions"><button type="button" onclick="go(\'courses\')" class="btn btn-primary">متابعة التعلم</button><button type="button" onclick="go(\'exams\')" class="btn btn-quiet">سجل الاختبارات</button></div></div>'
+              + '<aside class="status-aside"><h3>ملخص الطلب</h3><dl>'
+              + '<div><dt>الطالب</dt><dd>' + acEsc(r.name) + '</dd></div>'
+              + '<div><dt>التقدم</dt><dd>' + (Number(r.progress) || 0) + '%</dd></div>'
+              + '<div><dt>الاختبار</dt><dd>' + (Number(r.quizScore) || 0) + '%</dd></div>'
+              + '<div><dt>الحالة</dt><dd><span class="pill pill-pending">قيد المراجعة</span></dd></div>'
+              + '</dl></aside></div>';
+            return;
+          }
+          if (r.status === 'rejected') {
+            box.innerHTML = '<div class="status-grid">'
+              + '<div class="status-panel is-danger"><p class="ac-eyebrow">Review Outcome</p><h2>لم يُعتمد الطلب في هذه المرحلة.</h2>'
+              + '<p>يمكنك مراجعة الدروس والاختبارات ثم إعادة إرسال الطلب. إن كنت تعتقد أن هناك خطأ في البيانات، تواصل مع الدعم الأكاديمي.</p>'
+              + '<div class="status-actions"><button type="button" onclick="requestReview()" class="btn btn-primary">إعادة إرسال الطلب</button><button type="button" onclick="go(\'contact\')" class="btn btn-quiet">تواصل مع الدعم</button></div></div>'
+              + '<aside class="status-aside"><h3>بيانات المراجعة</h3><dl>'
+              + '<div><dt>الطالب</dt><dd>' + acEsc(r.name) + '</dd></div>'
+              + '<div><dt>التقدم</dt><dd>' + (Number(r.progress) || 0) + '%</dd></div>'
+              + '<div><dt>الحالة</dt><dd><span class="pill pill-rejected">مرفوض</span></dd></div>'
+              + '</dl></aside></div>';
+            return;
+          }
+          box.innerHTML = '<div class="status-grid">'
+            + '<div class="status-panel is-approved"><p class="ac-eyebrow">Certificate Approved</p><h2>شهادة معتمدة: ' + acEsc(r.name) + '</h2>'
+            + '<p>اعتمد الدكتور طلبك. يمكنك فتح الشهادة وطباعتها أو حفظها بصيغة PDF، وهي تحمل رقم توثيق دائم.</p>'
+            + '<div class="status-actions"><button type="button" onclick="go(\'cert\')" class="btn btn-primary">فتح الشهادة</button><button type="button" onclick="window.print()" class="btn btn-quiet">طباعة / PDF</button></div></div>'
+            + '<aside class="status-aside"><h3>بيانات الاعتماد</h3><dl>'
+            + '<div><dt>الطالب</dt><dd>' + acEsc(r.name) + '</dd></div>'
+            + '<div><dt>التقدم</dt><dd>' + (Number(r.progress) || 0) + '%</dd></div>'
+            + '<div><dt>درجة الاختبار</dt><dd>' + (Number(r.quizScore) || 0) + '%</dd></div>'
+            + '<div><dt>الحالة</dt><dd><span class="pill pill-approved">معتمدة</span></dd></div>'
+            + '</dl></aside></div>';
+        }
+        /* ============ PART8: HOOKS ============ */
+        function mergeStoredCourses() {
+          try {
+            var ov = {}; try { ov = JSON.parse(localStorage.getItem('daa_course_overrides_v1') || '{}'); } catch (e) { ov = {}; }
+            var ids = Object.keys(ov);
+            for (var k = 0; k < ids.length; k++) {
+              var c = null;
+              for (var i = 0; i < COURSES.length; i++) { if (COURSES[i].id === ids[k]) c = COURSES[i]; }
+              if (c) Object.assign(c, ov[ids[k]]);
+            }
+            var extra = []; try { extra = JSON.parse(localStorage.getItem('daa_courses_v1') || '[]'); } catch (e) { extra = []; }
+            for (var j = 0; j < extra.length; j++) {
+              var found = false;
+              for (var m = 0; m < COURSES.length; m++) { if (COURSES[m].id === extra[j].id) found = true; }
+              if (!found) COURSES.push(extra[j]);
+            }
+          } catch (e) { }
+        }
+        (function hooks() {
+          mergeStoredCourses();
+          var _go = go;
+          go = function (view) {
+            if (view === 'admin' && !state.isAdmin) { toast('ADMIN ONLY'); openAuth('admin'); return; }
+            _go(view);
+            if (view === 'admin') setTimeout(renderAdminContent, 60);
+            if (view === 'my-certs') setTimeout(renderMyCerts, 60);
+          };
+          var _ref = refreshAuthUI;
+          refreshAuthUI = function () {
+            _ref();
+            ensureAdminLink();
+            var l = document.getElementById('admin-link'); if (l) l.classList.toggle('hidden', !state.isAdmin);
+          };
+          var _logout = logoutPage;
+          logoutPage = function () {
+            _logout();
+          };
+          var _cp = completePayment;
+          completePayment = function () {
+            _cp();
+            setTimeout(function () { try { updateDash(); } catch (e) { } }, 2100);
+          };
+          ensureAdminLink(); fixAuthModal();
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function () { ensureAdminLink(); fixAuthModal(); });
+          }
+        })();
+        /* ============ MISC + INIT ============ */
+        function sendContact() {
+          const n = document.getElementById('c-name').value.trim();
+          const e = document.getElementById('c-email').value.trim();
+          const m = document.getElementById('c-msg').value.trim();
+          if (n.length < 3) { toast('يرجى إدخال اسمك.'); return; }
+          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { toast('يرجى إدخال بريد صحيح.'); return; }
+          if (m.length < 10) { toast('اكتب رسالة من 10 أحرف على الأقل.'); return; }
+          toast('تم استلام رسالتك يا ' + n + '! سيرد فريق الدعم خلال 24 ساعة.');
+          document.getElementById('c-name').value = ''; document.getElementById('c-email').value = ''; document.getElementById('c-msg').value = '';
+        }
+        function toast(msg) {
+          const box = document.getElementById('toast-box');
+          if (!box) return;
+          const t = document.createElement('div');
+          t.className = 'toast-in';
+          t.setAttribute('role', 'status');
+          const dot = document.createElement('span'); dot.className = 'toast-dot'; dot.setAttribute('aria-hidden', 'true');
+          const span = document.createElement('span'); span.textContent = msg;
+          t.appendChild(dot); t.appendChild(span);
+          box.appendChild(t);
+          setTimeout(() => { t.style.opacity = '0'; t.style.transition = '.4s'; setTimeout(() => t.remove(), 400); }, 3600);
+        }
+        function startCounters() {
+          const els = document.querySelectorAll('.counter');
+          const io = new IntersectionObserver(es => es.forEach(e => {
+            if (!e.isIntersecting) return; io.unobserve(e.target);
+            const target = +e.target.dataset.target; const t0 = performance.now();
+            (function tick(t) {
+              const p = Math.min((t - t0) / 1800, 1); e.target.textContent = Math.floor(target * (1 - Math.pow(1 - p, 3))).toLocaleString('en');
+              if (p < 1) requestAnimationFrame(tick);
+            })(t0);
+          }), { threshold: .4 });
+          els.forEach(el => io.observe(el));
+        }
+        function startCountdown() {
+          try {
+            var K = 'daa_offer_ends_v1', e = +localStorage.getItem(K) || 0;
+            if (!e || e < Date.now()) { e = Date.now() + (47 * 3600 + 59 * 60 + 12) * 1000; try { localStorage.setItem(K, String(e)); } catch (x) { } }
+            setInterval(() => {
+              var s = Math.max(0, Math.floor((e - Date.now()) / 1000));
+              const h = String(Math.floor(s / 3600)).padStart(2, '0'), m = String(Math.floor(s % 3600 / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0');
+              const el = document.getElementById('countdown'); if (el) el.textContent = h + ':' + m + ':' + ss;
+            }, 1000);
+          } catch (err) { }
+        }
+        function startOnline() {
+          let n = 2847;
+          setInterval(() => { n += Math.floor(Math.random() * 21) - 8; const el = document.getElementById('online-count'); if (el) el.textContent = n.toLocaleString('en'); }, 3000);
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+          try { document.getElementById('year').textContent = new Date().getFullYear(); } catch (e) { }
+          try { renderHome(); } catch (e) { }
+          try { renderCourses('all'); } catch (e) { }
+          try { renderSyllabus(); } catch (e) { }
+          try { renderQuiz(); } catch (e) { }
+          try { if (typeof restoreSession === 'function') restoreSession(); } catch (e) { }
+          try { if (typeof seedExams === 'function') seedExams(); } catch (e) { }
+          try { refreshAuthUI(); } catch (e) { }
+          try { updateDash(); } catch (e) { }
+          startCounters(); startCountdown(); startOnline();
+          document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
+          let start = 'home';
+          try { const hh = (location.hash || '').replace('#', '').trim(); if (['exams'].indexOf(hh) > -1) start = hh; } catch (e) { }
+          try { const h = (location.hash || '').replace('#', '').trim(); if (['home', 'courses', 'detail', 'about', 'contact', 'checkout', 'cert'].indexOf(h) > -1) start = h; } catch (e) { }
+          try { const h2 = (location.hash || '').replace('#', '').trim(); if (h2 && ['admin', 'my-certs'].indexOf(h2) > -1) go(h2); } catch (e) { }
+          go(start);
+          window.addEventListener('hashchange', () => {
+            try { const h = (location.hash || '').replace('#', '').trim(); if (h && h !== CURRENT_VIEW && ['home', 'courses', 'detail', 'about', 'contact', 'checkout', 'cert', 'admin', 'my-certs', 'exams'].indexOf(h) > -1) go(h); } catch (e) { }
+          });
+        });
+      </script>
+      <script src="daa-system-v2.js?v=2025.10.9"></script>
+      <script src="daa-system-v3.js?v=2025.11.12"></script>
+      <script src="daa-system-v4.js?v=2025.10.9"></script>
+      <script src="daa-system-v5.js?v=2025.10.9"></script>
+      <script src="daa-system-v6.js?v=2025.11.22"></script>
+      <script src="daa-system-v7.js?v=2025.11.22"></script>
+      <script src="daa-system-v8.js?v=2025.11.22"></script>
+      <script src="daa-system-v9.js?v=2025.10.9"></script>
+      <script src="daa-system-v10.js?v=2025.10.9"></script>
+      <script src="daa-system-v11.js?v=2025.10.9"></script>
+      <script src="daa-system-v12a.js?v=2025.10.9"></script>
+      <script src="daa-system-v12b.js?v=2025.10.9"></script>
+      <script src="daa-system-v12c.js?v=2025.10.9"></script>
+      <script src="daa-system-v12d.js?v=2025.10.9"></script>
+      <script src="daa-system-v12e.js?v=2025.10.9"></script>
+      <script src="daa-system-v13.js?v=2025.10.9"></script>
+      <script src="daa-system-v14a.js?v=2025.10.9"></script>
+      <script src="daa-system-v14b.js?v=2025.10.9"></script>
+      <script src="daa-system-v14c.js?v=2025.10.9"></script>
+      <script src="daa-system-v14d.js?v=2025.10.9"></script>
+      <script src="daa-system-v15.js?v=2025.10.9"></script>
+      <script src="daa-system-v16.js?v=2025.10.9"></script>
+      <script src="daa-system-v17.js?v=2025.10.9"></script>
+      <script src="daa-system-v18.js?v=2025.10.9"></script>
+      <script src="daa-system-v18b.js?v=2025.10.9"></script>
+      <script src="daa-system-v18c.js?v=2025.10.9"></script>
+      <script src="daa-system-v19.js?v=2025.10.9"></script>
+      <script src="daa-system-v20.js?v=2025.10.9"></script>
+      <script src="daa-system-v21.js?v=2025.10.9"></script>
+      <script src="daa-system-v22.js?v=2025.10.9"></script>
+<script src="daa-config.js?v=2025.10.9"></script>
+<script src="daa-system-v23.js?v=2025.11.11"></script>
+<script src="daa-student.js?v=2025.10.9"></script>
+<script src="daa-admin-studio.js?v=2025.11.18"></script>
+<script src="daa-ux.js?v=2025.11.6"></script>
+<script src="daa-ux2.js?v=2025.11.10"></script>
+<script src="daa-theme.js?v=2025.10.9"></script>
+  <script src="daa-media.js?v=2025.10.28"></script>
+  <script src="daa-fix.js?v=2025.10.11"></script>
+  <script src="daa-publish.js?v=2025.10.15"></script>
+<script src="daa-compliance.js?v=2025.11.16"></script>
+<script src="daa-resume.js?v=2025.11.9"></script>
+<script src="daa-paymethods.js?v=2025.11.13"></script>
+<script src="daa-tabsctl.js?v=2025.11.23"></script>
+<script src="daa-pro-experience.js?v=2026.10.14"></script>
+<script src="daa-academy-controls.js?v=2025.12.02"></script>
+
+<script src="daa-pro-experience.js?v=2026.10.14"></script>
+<script src="daa-academy-controls.js?v=2025.12.02"></script>
+<script src="daa-flagship-ui.js?v=2026.10.15"></script>
+
+<style id="academy-final">
+  /* Last-in-DOM guard: injected widgets from shared scripts stay out of the layout. */
+  #daa-header-search, #daa-dark-btn, #daa-skip, #daa-quick-reg, #daa-reco,
+  #daa-notes-widget, #daa-sticky-cta, #daa-motion-btn, #daa-top, #daa-ib-stats,
+  #daa-track-finder, #daa-tabs-root, #daa-steps, #student-zone, #daa-pcb,
+  #daa-continue, .daa-live-dot, .daa-sweep, .daa-eng-tags { display: none !important; }
+  .daa-title-flow::after, .daa-card-glow::before, .daa-card-glow::after,
+  .daa-footer-circuit::before { display: none !important; }
+  .login-btn { flex: none; white-space: nowrap; }
+  .header-actions { flex: none; }
+  .course-card { box-shadow: none !important; }
+  .course-card.daa-enter { animation: none !important; }
+  #daa-verify-link { background: none !important; border: 0 !important; padding: 4px 0 !important; color: #a9a294 !important; font-size: 12px !important; font-weight: 400 !important; text-align: right !important; }
+  #daa-verify-link:hover { color: #c2a166 !important; }
+</style>
+
+<script id="academy-final-js">
+(function () {
+  'use strict';
+
+  function acFindCourse(id) {
+    if (!id) return null;
+    try { if (typeof findC === 'function') { var found = findC(id); if (found) return found; } } catch (e) { }
+    try { if (typeof allCoursesAdmin === 'function') { var list = allCoursesAdmin(); for (var i = 0; i < list.length; i++) { if (list[i].id === id) return list[i]; } } } catch (e) { }
+    try { for (var j = 0; j < COURSES.length; j++) { if (COURSES[j].id === id) return COURSES[j]; } } catch (e) { }
+    return null;
+  }
+  function acCourseNow() {
+    try { if (typeof curCourse === 'function') { var current = curCourse(); if (current) return current; } } catch (e) { }
+    return acFindCourse(state.lastCourse || state.pendingCourse) || acFindCourse('circuits');
+  }
+  function acSyllabus(c) {
+    var sy = [];
+    try { if (typeof syllabusOf === 'function') sy = syllabusOf(c); } catch (e) { sy = []; }
+    if ((!sy || !sy.length) && c && c.syllabus && c.syllabus.length) sy = c.syllabus;
+    if ((!sy || !sy.length) && typeof SYLLABUS !== 'undefined') sy = SYLLABUS;
+    return sy || [];
+  }
+  function acEnrolled(id) {
+    try { if (typeof isEnrolled === 'function') return !!isEnrolled(id); } catch (e) { }
+    return !!(state && state.enrolled);
+  }
+  function acPct(id) {
+    try { if (typeof computePct === 'function') return Number(computePct(id)) || 0; } catch (e) { }
+    try { if (typeof pctOf === 'function') return Number(pctOf(id)) || 0; } catch (e) { }
+    return 0;
+  }
+  function acMoney(n) {
+    try { return fmt(n); } catch (e) { return String(n) + ' ج.م'; }
+  }
+  function acText(s) {
+    return (typeof acEsc === 'function') ? acEsc(s) : String(s == null ? '' : s);
+  }
+  function acFirstLesson(sy) {
+    if (!sy || !sy.length) return '';
+    for (var i = 0; i < sy.length; i++) {
+      if (sy[i].lessons && sy[i].lessons.length) return sy[i].lessons[0].t || '';
+    }
+    return '';
+  }
+
+  /* ---- syllabus uses the final editorial renderer, not the shared legacy one ---- */
+  window.renderSyllabus = function () {
+    if (window.academySyllabusRender) return window.academySyllabusRender();
+  };
+
+  window.updateProgress = function () {
+    try {
+      var c = acCourseNow();
+      var sy = acSyllabus(c);
+      var total = 0, done = 0, valid = {};
+      sy.forEach(function (s, si) {
+        (s.lessons || []).forEach(function (l, li) {
+          if (l.published === false && !(state && state.isAdmin)) return;
+          total++;
+          valid[l.key || (si + '-' + li)] = true;
+        });
+      });
+      if (state.doneLessons instanceof Set) {
+        Object.keys(valid).forEach(function (k) { if (state.doneLessons.has(k)) done++; });
+      }
+      var pct = total ? Math.round(done / total * 100) : 0;
+      var bar = document.getElementById('course-progress');
+      if (bar) bar.style.width = pct + '%';
+      var txt = document.getElementById('course-progress-txt');
+      if (txt) txt.textContent = pct + '%';
+    } catch (e) { }
+  };
+
+  /* ---- detail view: keep every field in sync with the selected program ---- */
+  window.renderDetail = function (course) {
+    try {
+      var c = course || acCourseNow();
+      if (!c) return;
+      var cid = c.id;
+      var en = acEnrolled(cid);
+      var pct = en ? acPct(cid) : 0;
+      var sy = acSyllabus(c);
+      var sections = sy.length;
+      var lessons = 0, quizzes = 0;
+      sy.forEach(function (s) { (s.lessons || []).forEach(function (l) { lessons++; if (l.type === 'quiz') quizzes++; }); });
+
+      var title = document.getElementById('detail-title');
+      if (title) title.textContent = c.title;
+      var lead = document.getElementById('detail-lead');
+      if (lead) lead.textContent = c.desc || c.sub || '';
+      var crumb = document.getElementById('detail-crumb-code');
+      if (crumb) crumb.textContent = c.code || 'EE 201';
+
+      var codeBadge = document.getElementById('detail-code-badge');
+      if (codeBadge) codeBadge.textContent = (c.code || 'EE 000') + ' · ' + (c.badge || 'برنامج أكاديمي');
+      var catBadge = document.getElementById('detail-cat-badge');
+      if (catBadge) catBadge.textContent = c.catLabel || 'هندسة كهربائية';
+
+      var metaParts = String(c.meta || '').split('•');
+      var lectures = document.getElementById('detail-lectures');
+      if (lectures) lectures.textContent = (metaParts[0] || (lessons + ' محاضرة')).trim();
+      var hours = document.getElementById('detail-hours');
+      if (hours) hours.textContent = (metaParts[1] || 'وصول مدى الحياة').trim();
+      var rating = document.getElementById('detail-rating');
+      if (rating) rating.textContent = String(c.rating || 'تقييم جديد').replace('(', '— ').replace(')', ' تقييم');
+
+      var price = document.querySelector('#view-detail .buy-price .price-val');
+      if (price) { price.setAttribute('data-egp', c.price); price.textContent = acMoney(c.price); }
+      var old = document.querySelector('#view-detail .buy-price .price-old');
+      if (old) { old.setAttribute('data-egp', c.old || c.price); old.textContent = acMoney(c.old || c.price); }
+      var disc = (c.old && c.old > c.price) ? Math.round((c.old - c.price) / c.old * 100) : 0;
+      var discBadge = document.getElementById('detail-disc');
+      if (discBadge) { discBadge.textContent = disc ? 'خصم التأسيس ' + disc + '%' : 'سعر التأسيس'; discBadge.style.display = disc ? '' : 'none'; }
+
+      var perks = document.getElementById('detail-perks');
+      if (perks) {
+        perks.innerHTML = (c.perks && c.perks.length ? c.perks : [
+          (metaParts[0] || (lessons + ' محاضرة')).trim() + ' بجودة عالية مع شرائح PDF',
+          (quizzes || 9) + ' اختبارات تفاعلية مع تفسير الإجابات',
+          'مشروع تطبيقي ومسائل من سوق العمل',
+          'شهادة إتمام موثقة برمز تحقق',
+          'وصول مدى الحياة وتحديثات المنهج',
+          'ضمان استرداد كامل خلال 14 يومًا'
+        ]).map(function (item) { return '<li>' + acText(item) + '</li>'; }).join('');
+      }
+
+      var cta = document.getElementById('detail-cta');
+      if (cta) {
+        cta.className = 'btn btn-brass btn-block';
+        if (en) {
+          cta.textContent = 'أكمل التعلم — ' + pct + '%';
+          cta.setAttribute('onclick', "resumeCourse('" + cid + "')");
+        } else {
+          cta.textContent = 'سجّل في البرنامج';
+          cta.setAttribute('onclick', "goCheckout('" + cid + "')");
+        }
+      }
+      var preview = document.getElementById('detail-preview-cta');
+      if (preview) {
+        preview.className = 'btn btn-outline btn-block';
+        preview.style.display = en ? 'none' : '';
+        preview.textContent = 'معاينة مجانية';
+        preview.setAttribute('onclick', "guestPreview('" + cid + "')");
+      }
+
+      var lock = document.getElementById('player-lock');
+      var open = document.getElementById('player-open');
+      if (lock && open) {
+        if (en) {
+          lock.style.display = 'none';
+          open.style.display = 'flex';
+          var openTitle = open.querySelector('h3');
+          if (openTitle) openTitle.textContent = 'تابع من حيث توقفت';
+          var openText = open.querySelector('p');
+          if (openText) openText.textContent = 'وصول كامل إلى محاضرات البرنامج وملفاته.';
+        } else {
+          lock.style.display = 'flex';
+          open.style.display = 'none';
+          var lockTitle = document.getElementById('player-lock-title');
+          if (lockTitle) lockTitle.textContent = state.user ? 'البرنامج متاح للمشتركين' : 'محتوى البرنامج متاح للطلاب المسجّلين';
+          var lockText = document.getElementById('player-lock-text');
+          if (lockText) lockText.textContent = state.user ? 'اشترك في البرنامج لفتح جميع المحاضرات والاختبارات والملفات.' : 'سجّل الدخول لمشاهدة المعاينة المجانية — الدرس الأول كاملًا دون رسوم.';
+          var lockBtn = document.getElementById('player-lock-btn');
+          if (lockBtn) {
+            lockBtn.textContent = state.user ? 'سجّل في البرنامج' : 'تشغيل المعاينة المجانية';
+            lockBtn.setAttribute('onclick', state.user ? "goCheckout('" + cid + "')" : "guestPreview('" + cid + "')");
+          }
+        }
+      }
+      var lessonTitle = document.getElementById('player-lesson-title');
+      if (lessonTitle) lessonTitle.textContent = 'الدرس الحالي: ' + (acFirstLesson(sy) || c.title);
+
+      var progressBar = document.getElementById('course-progress');
+      if (progressBar) progressBar.style.width = pct + '%';
+      var progressLabel = document.getElementById('course-progress-label');
+      if (progressLabel) progressLabel.innerHTML = 'تقدمك في «' + acText(c.title) + '»: <span id="course-progress-txt">' + pct + '%</span>';
+
+      var sylTitle = document.getElementById('syllabus-title');
+      if (sylTitle) sylTitle.textContent = 'المنهج الدراسي';
+      var sylMeta = document.getElementById('syllabus-meta');
+      if (sylMeta) sylMeta.textContent = sections + ' أقسام · ' + lessons + ' درسًا' + (quizzes ? ' · ' + quizzes + ' اختبارات' : '');
+
+      var oldBadge = document.getElementById('enroll-badge');
+      if (oldBadge) oldBadge.remove();
+      var headShell = document.querySelector('#view-detail .detail-head .ac-shell');
+      if (headShell) {
+        var note = headShell.querySelector('.enroll-note');
+        if (note) note.remove();
+        if (en) {
+          note = document.createElement('div');
+          note.className = 'enroll-note';
+          note.innerHTML = '<span aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span><span>أنت مسجّل في «' + acText(c.title) + '». تقدمك الحالي <strong>' + pct + '%</strong> محفوظ تلقائيًا.</span>';
+          headShell.appendChild(note);
+        }
+      }
+
+      document.title = c.title + ' | أكاديمية د. عبدالله';
+      try { window.renderSyllabus(); } catch (e) { }
+    } catch (e) { if (window.console) console.warn('[academy detail]', e && e.message); }
+  };
+
+  /* ---- dashboard strip on the catalogue ---- */
+  window.updateDash = function () {
+    var box = document.getElementById('dash-strip'); if (!box) return;
+    try {
+      if (!state.user) {
+        box.innerHTML = '<div class="dash-note"><span>سجّل الدخول لحفظ تقدمك وفتح المعاينة المجانية.</span>'
+          + '<div class="dash-actions"><button type="button" onclick="openAuth()" class="btn btn-outline btn-sm">دخول / حساب جديد</button></div></div>';
+        return;
+      }
+      var c = acCourseNow();
+      if (!c) { box.innerHTML = ''; return; }
+      var en = acEnrolled(c.id);
+      var pct = en ? acPct(c.id) : 0;
+      var shortName = String(state.user.name || 'الطالب').split(' ').slice(0, 2).join(' ');
+      var cert = '';
+      try {
+        var s = (typeof certStatus === 'function') ? certStatus() : 'none';
+        if (s === 'approved') cert = '<span class="pill pill-approved">شهادة معتمدة</span>';
+        else if (s === 'pending') cert = '<span class="pill pill-pending">الشهادة قيد المراجعة</span>';
+        else if (s === 'rejected') cert = '<span class="pill pill-rejected">الطلب مرفوض</span>';
+      } catch (e) { }
+      box.innerHTML = '<div class="dash-note">'
+        + '<span>مرحباً <strong>' + acText(shortName) + '</strong> — تقدمك في «' + acText(c.title) + '»: <strong>' + pct + '%</strong></span>'
+        + '<div class="dash-bar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + pct + '%"></span></div>'
+        + '<div class="dash-actions">'
+        + (en
+          ? '<button type="button" onclick="openCourse(\'' + c.id + '\')" class="btn btn-primary btn-sm">أكمل التعلم</button>' + cert
+          : '<button type="button" onclick="acEnroll(\'' + c.id + '\')" class="btn btn-brass btn-sm">أتمم الاشتراك</button>')
+        + '<button type="button" onclick="go(\'my-certs\')" class="btn btn-quiet btn-sm">شهاداتي</button>'
+        + '</div></div>';
+    } catch (e) { }
+  };
+
+  /* ---- course cards: restore the designed actions after the legacy painters ---- */
+  function acRestoreCards() {
+    try {
+      var cards = document.querySelectorAll('.course-card');
+      Array.prototype.forEach.call(cards, function (card) {
+        var cid = card.getAttribute('data-course-id');
+        var c = acFindCourse(cid); if (!c) return;
+        var en = acEnrolled(cid);
+
+        var tags = card.querySelector('.daa-eng-tags');
+        if (tags) tags.remove();
+        card.classList.remove('daa-enter', 'daa-card-glow');
+        card.removeAttribute('data-daa-glow');
+
+        var price = card.querySelector('.course-price');
+        if (price) {
+          var priceHTML = acMoney(c.price) + (c.old ? '<small>' + acMoney(c.old) + '</small>' : '');
+          if (price.innerHTML.replace(/\s+/g, '') !== priceHTML.replace(/\s+/g, '')) price.innerHTML = priceHTML;
+        }
+
+        var actions = card.querySelector('.course-actions');
+        if (!actions) {
+          var body = card.querySelector('.course-body'); if (!body) return;
+          actions = document.createElement('div'); actions.className = 'course-actions';
+          body.appendChild(actions);
+        }
+        var actionsHTML = '<button type="button" onclick="openCourse(\'' + cid + '\')" class="btn btn-quiet btn-sm">المنهج</button>'
+          + '<button type="button" onclick="' + (en ? 'openCourse' : 'acEnroll') + '(\'' + cid + '\')" class="btn btn-primary btn-sm">' + (en ? 'أكمل' : 'التسجيل') + '</button>';
+        if (actions.innerHTML.replace(/\s+/g, '') !== actionsHTML.replace(/\s+/g, '')) actions.innerHTML = actionsHTML;
+      });
+    } catch (e) { }
+  }
+
+  var acCardObserver = null;
+  function acWatchCards() {
+    try {
+      var grid = document.getElementById('courses-grid');
+      if (!grid || (acCardObserver && acCardObserver.__grid === grid)) return;
+      if (acCardObserver) acCardObserver.disconnect();
+      var queued = false;
+      acCardObserver = new MutationObserver(function () {
+        if (queued) return;
+        queued = true;
+        setTimeout(function () { queued = false; acRestoreCards(); }, 40);
+      });
+      acCardObserver.__grid = grid;
+      acCardObserver.observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'onclick'] });
+    } catch (e) { }
+  }
+
+  var legacyPaint = window.paintCards;
+  window.paintCards = function () {
+    try { if (typeof legacyPaint === 'function') legacyPaint(); } catch (e) { }
+    acRestoreCards();
+    acWatchCards();
+  };
+  var legacyCourses = window.renderCourses;
+  window.renderCourses = function (filter, keepTab) {
+    try { if (typeof legacyCourses === 'function') legacyCourses(filter, keepTab); } catch (e) { }
+    acRestoreCards();
+    acWatchCards();
+  };
+  window.academyRestoreCards = acRestoreCards;
+
+  /* ---- checkout summary reflects the selected program ---- */
+  window.refreshCheckout = function () {
+    try {
+      var cid = state.pendingCourse || state.lastCourse || 'circuits';
+      var c = acFindCourse(cid); if (!c) return;
+      var box = document.querySelector('#view-checkout .order-summary'); if (!box) return;
+      var courseLine = box.querySelector('.order-course');
+      if (courseLine) courseLine.innerHTML = acText(c.title) + '<span>وصول مدى الحياة + شهادة موثقة</span>';
+      var lines = box.querySelectorAll('.order-lines .order-line');
+      var disc = (c.old && c.old > c.price) ? Math.round((c.old - c.price) / c.old * 100) : 0;
+      if (lines[0]) {
+        var oldPrice = lines[0].querySelector('.price-old');
+        if (oldPrice) { oldPrice.setAttribute('data-egp', c.old || c.price); oldPrice.textContent = acMoney(c.old || c.price); }
+      }
+      if (lines[1]) {
+        var label = lines[1].querySelector('span');
+        if (label) label.textContent = 'خصم التأسيس (' + disc + '%)';
+        var cut = lines[1].querySelector('.price-old');
+        if (cut) { cut.setAttribute('data-egp', Math.max(0, (c.old || c.price) - c.price)); cut.textContent = '- ' + acMoney(Math.max(0, (c.old || c.price) - c.price)); }
+      }
+      if (lines[2]) {
+        var total = lines[2].querySelector('.price-val');
+        if (total) { total.setAttribute('data-egp', c.price); total.textContent = acMoney(c.price); }
+      }
+    } catch (e) { }
+  };
+
+  /* ---- student dashboard, editorial version ---- */
+  window.renderStudentDashboard = function () {
+    var host = document.getElementById('view-mycourses'); if (!host) return;
+    try {
+      if (!state.user) {
+        host.innerHTML = '<div class="ac-shell student-shell"><div class="student-head"><div><p class="ac-eyebrow">My Learning</p><h1>مساحتي التعليمية</h1><p>سجّل الدخول للوصول إلى برامجك وتقدمك وشهاداتك.</p></div></div>'
+          + '<div class="student-panel" style="margin-top:30px"><div class="student-empty"><h3>مساحتك تبدأ بحسابك.</h3><p>أنشئ حسابًا مجانيًا، وستظهر هنا البرامج التي تسجّل بها مع نسبة التقدم والخطوة التالية.</p><button type="button" class="btn btn-primary" onclick="openAuth()">دخول / إنشاء حساب</button></div></div></div>';
+        return;
+      }
+      var email = (state.user.email || '').toLowerCase();
+      var enrolled = [];
+      try {
+        for (var i = 0; i < COURSES.length; i++) {
+          if (acEnrolled(COURSES[i].id)) enrolled.push(COURSES[i]);
+        }
+      } catch (e) { }
+      var totalPct = 0, completed = 0;
+      enrolled.forEach(function (c) {
+        var p = acPct(c.id); totalPct += p; if (p >= 100) completed++;
+      });
+      var avg = enrolled.length ? Math.round(totalPct / enrolled.length) : 0;
+      var certs = [];
+      try { certs = certRequests.filter(function (r) { return String(r.email || '').toLowerCase() === email; }); } catch (e) { certs = []; }
+      var approved = certs.filter(function (r) { return r.status === 'approved'; }).length;
+      var pending = certs.filter(function (r) { return r.status === 'pending'; }).length;
+      var first = enrolled[0] || null;
+      var rows = enrolled.map(function (c) {
+        var p = acPct(c.id);
+        return '<article class="student-course">'
+          + '<span class="student-course-code" dir="ltr">' + acText(c.code || 'EE') + '</span>'
+          + '<div><div class="student-course-title">' + acText(c.title) + '</div><div class="student-course-meta">' + acText(c.meta || 'برنامج أكاديمي') + '</div></div>'
+          + '<div class="student-course-progress"><div class="lbl"><span>التقدم</span><b>' + p + '%</b></div><div class="bar"><span style="width:' + p + '%"></span></div></div>'
+          + '<button type="button" onclick="openCourse(\'' + c.id + '\')" class="btn ' + (p >= 100 ? 'btn-quiet' : 'btn-primary') + ' btn-sm">' + (p >= 100 ? 'مراجعة' : 'أكمل') + '</button>'
+          + '</article>';
+      }).join('');
+      var name = String(state.user.name || 'الطالب').split(' ').slice(0, 2).join(' ');
+      host.innerHTML = '<div class="ac-shell student-shell">'
+        + '<div class="student-head"><div><p class="ac-eyebrow">My Learning</p><h1>مساحتي التعليمية</h1><p>مرحباً ' + acText(name) + ' — تابع برامجك، تقدمك، وطلبات شهاداتك من مكان واحد.</p></div>'
+        + '<div class="student-head-actions"><button type="button" class="btn btn-outline btn-sm" onclick="go(\'courses\')">استعراض البرامج</button><button type="button" class="btn btn-quiet btn-sm" onclick="go(\'exams\')">الاختبارات</button></div></div>'
+        + '<div class="student-kpis">'
+        + '<div class="student-kpi"><span>البرامج المسجّلة</span><b>' + enrolled.length + '</b><small>وصول دائم إلى محتواها</small></div>'
+        + '<div class="student-kpi"><span>البرامج المكتملة</span><b>' + completed + '</b><small>من أصل ' + enrolled.length + ' برنامج</small></div>'
+        + '<div class="student-kpi"><span>متوسط التقدم</span><b>' + avg + '%</b><small>عبر جميع برامجك</small></div>'
+        + '<div class="student-kpi"><span>الشهادات المعتمدة</span><b>' + approved + '</b><small>' + (pending ? pending + ' طلب قيد المراجعة' : 'لا طلبات معلقة') + '</small></div>'
+        + '</div>'
+        + '<div class="student-grid"><section class="student-panel"><div class="student-panel-head"><div><h2>برامجي التعليمية</h2><p>اختر برنامجًا لمتابعة الدروس من حيث توقفت.</p></div></div>'
+        + (rows || '<div class="student-empty"><h3>لم تسجّل في برنامج بعد.</h3><p>ابدأ من كتالوج البرامج، واختر المسار الأنسب لمستواك. ستظهر هنا كل برامجك مع نسبة التقدم.</p><button type="button" class="btn btn-primary" onclick="go(\'courses\')">استعراض البرامج</button></div>')
+        + '</section>'
+        + '<aside class="student-side">'
+        + '<div class="student-panel"><h2>الخطوة التالية</h2><p>' + (first ? 'أكمل «' + acText(first.title) + '» من آخر درس.' : 'اختر برنامجًا للبدء في مسارك.') + '</p><div class="student-actions">'
+        + (first ? '<button type="button" class="btn btn-primary btn-sm" onclick="openCourse(\'' + first.id + '\')">متابعة التعلم</button>' : '<button type="button" class="btn btn-primary btn-sm" onclick="go(\'courses\')">استعراض البرامج</button>')
+        + '<button type="button" class="btn btn-quiet btn-sm" onclick="go(\'my-certs\')">شهاداتي</button></div></div>'
+        + '<div class="student-panel"><h2>الشهادات</h2><p>تُعتمد الشهادة بعد مراجعة الدكتور لتقدمك ونتيجة الاختبار.</p><div class="student-cert">الحالة: '
+        + (approved ? '<span class="pill pill-approved">معتمدة</span>' : pending ? '<span class="pill pill-pending">قيد المراجعة</span>' : '<span class="pill pill-locked">لم تُطلب</span>')
+        + '</div><div class="student-actions"><button type="button" class="btn btn-quiet btn-sm" onclick="go(\'my-certs\')">فتح صفحة الشهادات</button></div></div>'
+        + '<div class="student-panel"><h2>الدعم الأكاديمي</h2><p>لديك سؤال عن المنهج أو الدفع؟ فريق الأكاديمية يجيب خلال يوم عمل.</p><div class="student-actions"><button type="button" class="btn btn-outline btn-sm" onclick="go(\'contact\')">تواصل معنا</button></div></div>'
+        + '</aside></div></div>';
+    } catch (e) { if (window.console) console.warn('[academy dashboard]', e && e.message); }
+  };
+
+  /* ---- exams: editorial presentation, unchanged data and actions ---- */
+  function acExamLetter(i) { return ['أ', 'ب', 'ج', 'د'][i] || String(i + 1); }
+  function acExamBest(grades, examId) {
+    var best = null;
+    (grades || []).forEach(function (g) {
+      if (g.examId !== examId) return;
+      if (best === null || Number(g.score) > best) best = Number(g.score);
+    });
+    return best;
+  }
+  function acExamsEmpty(host, title, body, cta) {
+    host.innerHTML = '<div class="student-panel"><div class="student-empty"><h3>' + title + '</h3><p>' + body + '</p>'
+      + (cta || '') + '</div></div>';
+  }
+
+  window.renderExamsPage = function () {
+    var box = document.getElementById('exams-content'); if (!box) return;
+    try {
+      if (!state.user) {
+        acExamsEmpty(box, 'سجّل الدخول لعرض اختباراتك.',
+          'تحتاج إلى حساب طلابي لحفظ محاولاتك ودرجاتك وربطها بطلب الشهادة.',
+          '<button type="button" class="btn btn-primary" onclick="openAuth()">دخول / إنشاء حساب</button>');
+        return;
+      }
+      var exams = [];
+      try { exams = DB.all('exams').filter(function (x) { return x && x.published !== false; }); } catch (e) { exams = []; }
+      var myAtt = [];
+      var myGr = [];
+      try { myAtt = DB.all('attempts').filter(function (a) { return a.email === state.user.email; }); } catch (e) { myAtt = []; }
+      try { myGr = DB.all('grades').filter(function (g) { return g.email === state.user.email; }); } catch (e) { myGr = []; }
+
+      var bestBy = {};
+      myGr.forEach(function (g) {
+        var n = Number(g.score) || 0;
+        if (bestBy[g.examId] == null || n > bestBy[g.examId]) bestBy[g.examId] = n;
+      });
+      var avg = 0, avgN = 0;
+      Object.keys(bestBy).forEach(function (k) { avg += bestBy[k]; avgN++; });
+      avg = avgN ? Math.round(avg / avgN) : 0;
+
+      if (!exams.length) {
+        acExamsEmpty(box, 'لا توجد اختبارات منشورة بعد.',
+          'ستظهر الاختبارات هنا فور نشرها من لوحة الدكتور. يمكنك متابعة برامجك في الأثناء.',
+          '<button type="button" class="btn btn-primary" onclick="go(\'courses\')">استعراض البرامج</button>');
+        return;
+      }
+
+      var cards = exams.map(function (ex, index) {
+        var attempts = myAtt.filter(function (a) { return a.examId === ex.id; }).length;
+        var best = acExamBest(myGr, ex.id);
+        var passed = best !== null && best >= (Number(ex.pass) || 60);
+        var status = passed
+          ? '<span class="pill pill-approved">ناجح ' + best + '%</span>'
+          : attempts
+            ? '<span class="pill pill-rejected">لم يُجتز بعد</span>'
+            : '<span class="pill pill-locked">لم يبدأ</span>';
+        return '<article class="student-panel exam-card">'
+          + '<div class="exam-card-head"><p class="ac-eyebrow">Assessment — ' + String(index + 1).padStart(2, '0') + '</p>'
+          + '<h2>' + acText(ex.title) + '</h2>'
+          + '<p>' + acText(ex.desc || 'اختبار شامل على أقسام البرنامج، تُصحَّح إجاباته فور التسليم.') + '</p></div>'
+          + '<div class="exam-card-meta">'
+          + '<span><b>' + ((ex.questions && ex.questions.length) || 0) + '</b> أسئلة</span>'
+          + '<span><b>' + (Number(ex.duration) || 30) + '</b> دقيقة</span>'
+          + '<span>النجاح من <b>' + (Number(ex.pass) || 60) + '%</b></span>'
+          + '<span><b>' + attempts + '</b> محاولة</span></div>'
+          + '<div class="exam-card-foot"><div class="exam-card-status">' + status
+          + '<span>أفضل درجة <b>' + (best === null ? '—' : best + '%') + '</b></span></div>'
+          + '<button type="button" class="btn btn-primary btn-sm" onclick="startExam(\'' + acText(ex.id) + '\')">' + (attempts ? 'إعادة المحاولة' : 'ابدأ الاختبار') + '</button>'
+          + '</div></article>';
+      }).join('');
+
+      var logRows = myGr.slice().sort(function (a, b) { return (b.at || 0) - (a.at || 0); }).map(function (g) {
+        var ex = null;
+        try { ex = DB.one('exams', function (x) { return x.id === g.examId; }); } catch (e) { ex = null; }
+        var pass = Number(ex && ex.pass) || 60;
+        var ok = Number(g.score) >= pass;
+        var when = g.at ? new Date(g.at).toLocaleDateString('ar-EG') : '—';
+        return '<div class="exam-log-row"><div><b>' + acText(ex ? ex.title : g.examId) + '</b><small>' + when + '</small></div>'
+          + '<div class="exam-log-score">' + (Number(g.score) || 0) + '%</div>'
+          + (ok ? '<span class="pill pill-approved">ناجح</span>' : '<span class="pill pill-rejected">لم يجتز</span>')
+          + '<span class="admin-person-date">' + (g.doctorNote ? acText(g.doctorNote) : '—') + '</span></div>';
+      }).join('');
+
+      box.innerHTML = '<div class="student-panel exam-kpis"><div class="student-kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">'
+        + '<div class="student-kpi"><span>Available</span><b>' + exams.length + '</b><small>اختبارًا متاحًا</small></div>'
+        + '<div class="student-kpi"><span>Attempts</span><b>' + myAtt.length + '</b><small>محاولة مقدمة</small></div>'
+        + '<div class="student-kpi"><span>Best average</span><b>' + avg + '%</b><small>متوسط أفضل الدرجات</small></div>'
+        + '</div></div>'
+        + '<div class="exam-grid">' + cards + '</div>'
+        + '<section class="student-panel exam-log-panel"><div class="student-panel-head"><div><h2>سجل الدرجات</h2><p>كل محاولة تُحفظ تلقائيًا ويمكن مراجعتها مع ملاحظات الدكتور.</p></div></div>'
+        + (logRows || '<div class="exam-empty-line">لا توجد درجات بعد — ابدأ أول اختبار لتظهر نتيجتك هنا.</div>')
+        + '</section>';
+    } catch (e) { if (window.console) console.warn('[academy exams]', e && e.message); }
+  };
+
+  window.startExam = (function (base) {
+    return function (examId) {
+      var result = typeof base === 'function' ? base.apply(this, arguments) : undefined;
+      /* the legacy starter renders its own card from a private closure; swap in the editorial runner */
+      try {
+        var session = state.examSession;
+        var exam = session && DB.one('exams', function (x) { return x.id === session.examId; });
+        if (exam) window.renderExamRunner(exam);
+      } catch (e) { }
+      return result;
+    };
+  })(window.startExam);
+
+  window.submitExam = (function (base) {
+    return function (auto) {
+      var exam = null;
+      var session = state.examSession;
+      if (session) {
+        try { exam = DB.one('exams', function (x) { return x.id === session.examId; }); } catch (e) { }
+      }
+      var result = typeof base === 'function' ? base.apply(this, arguments) : undefined;
+      /* rebuild the feedback screen with the same grading data, minus legacy emoji and chrome */
+      if (exam && state.user) {
+        try {
+          var grade = null;
+          var grades = DB.all('grades');
+          for (var i = grades.length - 1; i >= 0; i--) {
+            if (grades[i].examId === exam.id && grades[i].email === state.user.email) { grade = grades[i]; break; }
+          }
+          if (grade) {
+            var attempt = DB.one('attempts', function (a) { return a.id === grade.attemptId; });
+            if (attempt && attempt.detail) {
+              var correct = 0;
+              for (var d = 0; d < attempt.detail.length; d++) if (attempt.detail[d].ok) correct++;
+              window.showExamResult(exam, grade.score, correct, attempt.detail.length, attempt.detail, auto === true);
+            }
+          }
+        } catch (e) { }
+      }
+      return result;
+    };
+  })(window.submitExam);
+
+  window.renderExamRunner = function (ex) {
+    var box = document.getElementById('exams-content'); if (!box || !ex) return;
+    try {
+      var questions = ex.questions || [];
+      var qs = questions.map(function (q, qi) {
+        var opts = (q.opts || []).map(function (o, oi) {
+          return '<button type="button" onclick="pickExamAnswer(' + qi + ',' + oi + ')" class="quiz-opt" aria-pressed="false"><span class="quiz-letter">' + acExamLetter(oi) + '</span><span>' + acText(o) + '</span></button>';
+        }).join('');
+        return '<section class="exam-question" id="exq-' + qi + '"><div class="exam-q-head"><span class="exam-qnum">' + String(qi + 1).padStart(2, '0') + '</span><h3>' + acText(q.q) + '</h3></div>'
+          + '<div class="quiz-opts" role="group" aria-label="خيارات السؤال ' + (qi + 1) + '">' + opts + '</div></section>';
+      }).join('');
+      box.innerHTML = '<div class="exam-runner">'
+        + '<div class="exam-runner-head"><div><p class="ac-eyebrow">Assessment in progress</p><h1>' + acText(ex.title) + '</h1><p>' + acText(ex.desc || '') + '</p></div>'
+        + '<div class="exam-timer" id="exam-timer">' + (Number(ex.duration) || 30) + ':00</div></div>'
+        + '<div class="exam-runner-meta"><span>أجبت <b id="exam-answered">0</b> من ' + questions.length + '</span><span>النجاح من <b>' + (Number(ex.pass) || 60) + '%</b></span><span>يُسلَّم تلقائيًا عند انتهاء الوقت</span></div>'
+        + qs
+        + '<div class="exam-runner-actions"><button type="button" class="btn btn-primary" onclick="submitExam(false)">تسليم الاختبار</button><button type="button" class="btn btn-quiet" onclick="renderExamsPage()">خروج</button></div>'
+        + '</div>';
+      window.scrollTo(0, 0);
+    } catch (e) { if (window.console) console.warn('[academy exam runner]', e && e.message); }
+  };
+
+  window.pickExamAnswer = function (qi, oi) {
+    var session = state.examSession; if (!session) return;
+    session.answers[qi] = oi;
+    var box = document.getElementById('exq-' + qi);
+    if (box) {
+      var buttons = box.querySelectorAll('.quiz-opt');
+      for (var i = 0; i < buttons.length; i++) {
+        var on = i === oi;
+        buttons[i].classList.toggle('selected', on);
+        buttons[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    var count = Object.keys(session.answers).length;
+    var progress = document.getElementById('exam-answered');
+    if (progress) progress.textContent = count;
+  };
+
+  window.showExamResult = function (ex, score, correct, total, detail, auto) {
+    var box = document.getElementById('exams-content'); if (!box || !ex) return;
+    try {
+      var pass = score >= (Number(ex.pass) || 60);
+      var review = (detail || []).map(function (d, i) {
+        var question = (ex.questions && ex.questions[i]) ? ex.questions[i] : null;
+        var answer = (question && question.opts && d.right != null) ? question.opts[d.right] : '';
+        return '<div class="exam-review-row"><span class="n">' + String(i + 1).padStart(2, '0') + '</span>'
+          + '<div><b>' + acText(d.q) + '</b><small>' + (d.ok ? 'إجابتك صحيحة.' : 'الإجابة الصحيحة: ' + acText(answer)) + '</small></div>'
+          + (d.ok ? '<span class="ok">صحيحة</span>' : '<span class="no">تحتاج مراجعة</span>') + '</div>';
+      }).join('');
+      box.innerHTML = '<div class="exam-result ' + (pass ? 'is-pass' : 'is-fail') + '">'
+        + '<p class="ac-eyebrow" style="justify-content:center">' + (auto ? 'Time expired' : 'Assessment complete') + '</p>'
+        + '<h1>' + (pass ? 'اجتزت الاختبار.' : 'لم تجتز هذه المرة.') + '</h1>'
+        + '<div class="exam-result-score">' + score + '%</div>'
+        + '<p>' + correct + ' إجابة صحيحة من ' + total + ' — ' + (pass ? 'يمكنك الآن متابعة البرنامج والاستعداد لطلب الشهادة.' : 'راجع الأسئلة أدناه ثم أعد المحاولة؛ لا يوجد حد لعدد المحاولات.') + '</p>'
+        + '<div class="exam-result-actions"><button type="button" class="btn btn-primary" onclick="renderExamsPage()">العودة إلى الاختبارات</button>'
+        + '<button type="button" class="btn btn-outline" onclick="startExam(\'' + acText(ex.id) + '\')">إعادة المحاولة</button></div></div>'
+        + '<section class="student-panel exam-review"><div class="student-panel-head"><div><h2>مراجعة الإجابات</h2><p>راجع مواضع الخطأ قبل المحاولة التالية.</p></div></div>' + review + '</section>';
+      window.scrollTo(0, 0);
+    } catch (e) { if (window.console) console.warn('[academy exam result]', e && e.message); }
+  };
+
+  /* ---- wishlist, a real view instead of borrowing the exams page ---- */
+  window.renderWishlistClean = function () {
+    var box = document.getElementById('wishlist-content'); if (!box) return;
+    try {
+      if (!state.user) {
+        acExamsEmpty(box, 'سجّل الدخول لعرض قائمتك.',
+          'قائمة المفضلة مرتبطة بحسابك حتى تجد البرامج التي حفظتها من أي جهاز.',
+          '<button type="button" class="btn btn-primary" onclick="openAuth()">دخول / إنشاء حساب</button>');
+        return;
+      }
+      var ids = [];
+      try {
+        ids = DB.all3('wishlist').filter(function (w) { return w.email === state.user.email; }).map(function (w) { return w.courseId; });
+      } catch (e) { ids = []; }
+      var list = [];
+      try { list = allCoursesAdmin().filter(function (c) { return ids.indexOf(c.id) > -1; }); } catch (e) { list = []; }
+      if (!list.length) {
+        acExamsEmpty(box, 'قائمتك فارغة.',
+          'احفظ البرامج التي تهمك من صفحة البرامج، وستجدها هنا للمقارنة قبل التسجيل.',
+          '<button type="button" class="btn btn-primary" onclick="go(\'courses\')">استعراض البرامج</button>');
+        return;
+      }
+      box.innerHTML = '<div class="wishlist-grid">' + list.map(function (c) {
+        return '<article class="wishlist-item"><span class="course-code" dir="ltr">' + acText(c.code || 'EE') + '</span>'
+          + '<h2>' + acText(c.title) + '</h2>'
+          + '<p>' + acText(c.desc || c.meta || 'برنامج أكاديمي من أكاديمية د. عبدالله.') + '</p>'
+          + '<div class="course-price">' + acMoney(c.price) + (c.old ? '<small>' + acMoney(c.old) + '</small>' : '') + '</div>'
+          + '<div class="wishlist-actions"><button type="button" class="btn btn-primary btn-sm" onclick="openCourse(\'' + acText(c.id) + '\')">عرض البرنامج</button>'
+          + '<button type="button" class="btn btn-quiet btn-sm" onclick="toggleWish(\'' + acText(c.id) + '\'); renderWishlistClean();">إزالة من المفضلة</button></div></article>';
+      }).join('') + '</div>';
+    } catch (e) { if (window.console) console.warn('[academy wishlist]', e && e.message); }
+  };
+
+  /* ---- final navigation: keep the clean student views, let every other route pass through ---- */
+  function acMarkNav(view) {
+    try {
+      var parents = ['detail', 'checkout', 'cert'];
+      document.querySelectorAll('.nav-link').forEach(function (b) {
+        var key = b.getAttribute('data-nav');
+        var on = key === view || (view === 'exams' && key === 'exams') || (parents.indexOf(view) > -1 && key === 'courses');
+        b.classList.toggle('active', !!on);
+      });
+      var admin = document.getElementById('admin-link');
+      if (admin) admin.classList.toggle('is-admin-visible', !!state.isAdmin);
+    } catch (e) { }
+  }
+  function acShowView(view) {
+    window.CURRENT_VIEW = view;
+    document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active'); v.style.display = 'none'; });
+    var el = document.getElementById('view-' + view);
+    if (el) { el.classList.add('active'); el.style.display = 'block'; }
+    var mm = document.getElementById('mobile-menu'); if (mm) mm.classList.add('hidden');
+    try { if (('#' + view) !== location.hash) history.replaceState(null, '', '#' + view); } catch (e) { }
+    window.scrollTo(0, 0);
+    acMarkNav(view);
+  }
+  var acGoBase = window.go;
+  window.go = function (view) {
+    if (view === 'wishlist') {
+      acShowView('wishlist');
+      try { window.renderWishlistClean(); } catch (e) { }
+      return;
+    }
+    if (view === 'mycourses') {
+      acShowView('mycourses');
+      try { window.renderStudentDashboard(); } catch (e) { }
+      return;
+    }
+    var result = acGoBase.apply(this, arguments);
+    acMarkNav(view);
+    setTimeout(acPolishCheckout, 0);
+    return result;
+  };
+  window.academyShowView = acShowView;
+
+  function acSyncMobileAuth() {
+    try {
+      var menu = document.getElementById('mobile-menu'); if (!menu) return;
+      var old = menu.querySelector('.ac-mobile-logout');
+      if (state.user) {
+        if (!old) {
+          old = document.createElement('button');
+          old.type = 'button';
+          old.className = 'ac-mobile-logout';
+          old.textContent = 'تسجيل الخروج';
+          old.addEventListener('click', function () { try { logoutPage(); } catch (e) { } });
+          var authButton = document.getElementById('mobile-auth-btn');
+          menu.insertBefore(old, authButton || null);
+        }
+      } else if (old) {
+        old.remove();
+      }
+      var mobileAdmin = document.getElementById('m-admin-link');
+      if (mobileAdmin) mobileAdmin.classList.toggle('hidden', !state.isAdmin);
+      var mobileAuth = document.getElementById('mobile-auth-btn');
+      if (mobileAuth) {
+        /* the faculty drawer already exposes «لوحة الدكتور» in the nav; avoid a second CTA */
+        mobileAuth.classList.toggle('hidden', !!state.isAdmin);
+        if (state.user && !state.isAdmin) {
+          mobileAuth.textContent = 'مساحتي التعليمية';
+          mobileAuth.setAttribute('onclick', "go('mycourses')");
+        }
+      }
+    } catch (e) { }
+  }
+
+  function acTidyInjected() {
+    try {
+      var verify = document.getElementById('daa-verify-link');
+      if (verify) verify.textContent = 'توثيق شهادة (لأصحاب العمل)';
+      var search = document.getElementById('daa-header-search');
+      if (search) search.remove();
+      var dark = document.getElementById('daa-dark-btn');
+      if (dark) dark.remove();
+      var bell = document.getElementById('notif-bell');
+      if (bell) bell.remove();
+      var duplicates = document.querySelectorAll('#auth-area .daa-account-link, #mobile-menu .daa-mobile-account');
+      for (var i = 0; i < duplicates.length; i++) duplicates[i].remove();
+      var admin = document.getElementById('admin-link');
+      if (admin) admin.classList.toggle('is-admin-visible', !!state.isAdmin);
+      acSyncMobileAuth();
+      acPolishCheckout();
+    } catch (e) { }
+  }
+
+  var acRefreshAuthBase = window.refreshAuthUI;
+  window.refreshAuthUI = function () {
+    try { if (typeof acRefreshAuthBase === 'function') acRefreshAuthBase.apply(this, arguments); } catch (e) { }
+    try {
+      if (state.user && state.isAdmin) {
+        var area = document.getElementById('auth-area');
+        var chip = area && area.querySelector('.user-chip');
+        if (chip) {
+          chip.setAttribute('onclick', "go('admin')");
+          chip.title = 'لوحة الدكتور';
+          var sub = chip.querySelector('.user-chip-name small');
+          if (sub) sub.textContent = 'لوحة الدكتور';
+        }
+      }
+    } catch (e) { }
+    acTidyInjected();
+    acSkinAdmin();
+  };
+
+  /* keep the menu operable after route changes add the .hidden utility */
+  window.toggleMobileMenu = function () {
+    try {
+      var menu = document.getElementById('mobile-menu');
+      if (!menu) return;
+      menu.classList.remove('hidden');
+      var open = !menu.classList.contains('is-open');
+      menu.classList.toggle('is-open', open);
+      var button = document.getElementById('menu-toggle');
+      if (button) {
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        button.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+      }
+    } catch (e) { }
+  };
+
+  /* ---- admin console: one editorial frame around the preserved studio screens ---- */
+  var acAdminScreens = [
+    ['dashboard', 'نظرة عامة'],
+    ['courses', 'البرامج'],
+    ['grading', 'التصحيح'],
+    ['qa', 'أسئلة الطلاب'],
+    ['quizzes', 'الاختبارات'],
+    ['coupons', 'الكوبونات'],
+    ['payments', 'وسائل الدفع'],
+    ['students', 'الطلاب'],
+    ['reports', 'التقارير'],
+    ['settings', 'الإعدادات']
+  ];
+
+  function acAdminHeadMarkup() {
+    var current = 'dashboard';
+    try { current = (window.ADM && window.ADM.screen) || 'dashboard'; } catch (e) { }
+    if (current === 'editor') current = 'courses';
+    var tabs = acAdminScreens.map(function (s) {
+      return '<button type="button" class="ac-admin-tab" data-admin-screen="' + s[0] + '"'
+        + (s[0] === current ? ' aria-current="page"' : '') + ' onclick="admGo(\'' + s[0] + '\')">' + s[1] + '</button>';
+    }).join('');
+    return '<header class="ac-admin-head">'
+      + '<div class="ac-admin-head-row"><div><p class="ac-eyebrow">Faculty Console</p>'
+      + '<h1>لوحة الدكتور</h1>'
+      + '<p class="ac-admin-head-sub">إدارة البرامج، مراجعة الشهادات، ومتابعة الطلاب من مساحة واحدة. كل التغييرات تُحفظ فورًا.</p></div>'
+      + '<a class="ac-admin-exit" href="#home" onclick="go(\'home\'); return false;">العودة إلى الموقع <span aria-hidden="true">←</span></a></div>'
+      + '<div class="ac-admin-nav-wrap"><nav class="ac-admin-nav" aria-label="أقسام لوحة الدكتور">' + tabs + '</nav></div>'
+      + '</header>';
+  }
+
+  function acStripEmoji(root) {
+    try {
+      if (!root) return;
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      var emoji = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu;
+      nodes.forEach(function (node) {
+        var clean = node.nodeValue.replace(emoji, '').replace(/[ \t]{2,}/g, ' ');
+        if (clean !== node.nodeValue) node.nodeValue = clean;
+      });
+    } catch (e) { }
+  }
+
+  function acPolishTabZone() {
+    try {
+      var zone = document.getElementById('daa-tabs-zone');
+      if (!zone) return;
+      var notes = zone.querySelectorAll('p');
+      for (var i = 0; i < notes.length; i++) {
+        if (notes[i].textContent.indexOf('الشريط الجانبي') !== -1) {
+          notes[i].textContent = 'الإعدادات العامة لكل الدورات دفعة واحدة (إظهار/إخفاء + الأسماء + الأسئلة الشائعة + نبذة المدرس) متاحة في تبويب «الإعدادات» أعلى لوحة الدكتور.';
+        }
+      }
+    } catch (e) { }
+  }
+
+  function acPolishCheckout() {
+    try {
+      var input = document.getElementById('coupon-code');
+      var box = input && input.parentElement && input.parentElement.parentElement;
+      var label = box && box.querySelector('label');
+      if (label && label.textContent.indexOf('جرب') !== -1) label.textContent = 'كود الخصم';
+      var verify = document.getElementById('pub-verify');
+      if (verify) {
+        var title = verify.firstElementChild;
+        if (title && title.textContent.indexOf('لاصحاب') !== -1) {
+          title.textContent = 'تحقق علني من شهادة (لأصحاب العمل)';
+        }
+      }
+    } catch (e) { }
+  }
+
+  function acAdvancedSettings() {
+    try {
+      var box = document.getElementById('adm-content');
+      if (!box) return;
+      var zone = document.getElementById('daa-gtabs-zone');
+      var wrap = document.getElementById('ac-advanced-settings');
+      if (!zone) {
+        if (wrap) wrap.remove();
+        return;
+      }
+      acStripEmoji(zone);
+      if (!wrap) {
+        wrap = document.createElement('details');
+        wrap.id = 'ac-advanced-settings';
+        wrap.className = 'ac-advanced';
+        wrap.innerHTML = '<summary>'
+          + '<span class="ac-advanced-copy">'
+          + '<span class="ac-advanced-kicker">Advanced controls</span>'
+          + '<span class="ac-advanced-title">إعدادات المحتوى والتبويبات العامة</span>'
+          + '<span class="ac-advanced-note">خيارات متقدمة تنطبق على كل الدورات غير المخصصة — افتحها عند الحاجة فقط.</span>'
+          + '</span>'
+          + '<span class="ac-advanced-mark" aria-hidden="true"></span>'
+          + '</summary>'
+          + '<div class="ac-advanced-body"></div>';
+        try { wrap.open = localStorage.getItem('ac_advanced_open') === '1'; } catch (e) { }
+        wrap.addEventListener('toggle', function () {
+          try { localStorage.setItem('ac_advanced_open', wrap.open ? '1' : '0'); } catch (e) { }
+        });
+      }
+      var root = box.querySelector('.max-w-3xl') || box;
+      var hub = document.getElementById('daa-academy-hub');
+      if (hub && hub.parentNode === root) {
+        if (wrap.parentNode !== root || wrap.previousElementSibling !== hub) {
+          root.insertBefore(wrap, hub.nextSibling);
+        }
+      } else if (wrap.parentNode !== root) {
+        root.appendChild(wrap);
+      }
+      var body = wrap.querySelector('.ac-advanced-body');
+      if (body && zone.parentNode !== body) body.appendChild(zone);
+      var hint = document.getElementById('daa-settings-hint');
+      if (hint) hint.setAttribute('aria-hidden', 'true');
+    } catch (e) { }
+  }
+
+  function acSkinAdmin() {
+    try {
+      var view = document.getElementById('view-admin');
+      if (!view) return;
+      var box = document.getElementById('adm-content');
+      if (!box) return;
+      var shell = box.parentElement;
+      if (!shell) return;
+      if (!shell.classList.contains('daa-admin-shell')) shell.classList.add('daa-admin-shell');
+      if (!view.querySelector('.ac-admin-head')) {
+        shell.insertAdjacentHTML('afterbegin', acAdminHeadMarkup());
+      } else {
+        var current = 'dashboard';
+        try { current = (window.ADM && window.ADM.screen) || 'dashboard'; } catch (e) { }
+        if (current === 'editor') current = 'courses';
+        var tabs = view.querySelectorAll('.ac-admin-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          var on = tabs[i].getAttribute('data-admin-screen') === current;
+          if (on) tabs[i].setAttribute('aria-current', 'page'); else tabs[i].removeAttribute('aria-current');
+        }
+      }
+      acAdvancedSettings();
+      acPolishTabZone();
+      acStripEmoji(shell);
+      view.classList.add('ac-admin-ready');
+    } catch (e) { }
+  }
+
+  function acWatchAdmin() {
+    try {
+      var view = document.getElementById('view-admin');
+      if (!view || view.__acAdminWatched) { acSkinAdmin(); return; }
+      var queued = false;
+      var observer = new MutationObserver(function () {
+        if (queued) return;
+        queued = true;
+        setTimeout(function () { queued = false; acSkinAdmin(); }, 30);
+      });
+      observer.observe(view, { childList: true, subtree: true });
+      view.__acAdminWatched = true;
+      acSkinAdmin();
+    } catch (e) { }
+  }
+
+  function acBoot() {
+    acTidyInjected();
+    acRestoreCards();
+    acWatchCards();
+    acWatchAdmin();
+    acMarkNav(window.CURRENT_VIEW || 'home');
+    try { window.updateDash(); } catch (e) { }
+    if (window.CURRENT_VIEW === 'detail') { try { window.renderDetail(); } catch (e) { } }
+    if (window.CURRENT_VIEW === 'mycourses') { try { window.renderStudentDashboard(); } catch (e) { } }
+    setTimeout(acRestoreCards, 1200);
+    setTimeout(acRestoreCards, 3300);
+    setTimeout(acRestoreCards, 5200);
+    setTimeout(acPolishCheckout, 1800);
+    setTimeout(acPolishCheckout, 3600);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(acBoot, 60); });
+  } else {
+    setTimeout(acBoot, 60);
+  }
+  window.addEventListener('load', function () { setTimeout(acBoot, 40); });
+})();
+</script>
+
+</body>
+
+</html>

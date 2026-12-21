@@ -1,0 +1,34 @@
+# Docs, prompts & reports
+*.md
+!README.md
+*.txt
+*.pdf
+
+# Older prototype copies and backups
+*BACKUP*.html
+dr-abdullah-academy - *.html
+dr-abdullah-academy.html
+dr-abdullah-academy-pro.html
+
+# Archives, OS junk
+*.rar
+*.zip
+*.url
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Design sources & Behance screenshots
+/for behance/
+/design-system/
+
+# Local dev/test helpers
+node_modules/
+package.json
+package-lock.json
+page-test.js
+smoke-test.js
+verify-fix.js
+extract.py
+daa-pro-ui.js
+academy-polish.*
